@@ -82,7 +82,7 @@
   const SITES = Object.freeze({
     "district": Object.freeze({
       SITE_TYPE: 'DISTRICT',
-      SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอห้างฉัตร",
+      SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอคลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby8A1IdX0xUkFXZ5WIBQ9bNdALz3TrQvPUpHlTl3tGcnPPkrcCkk9WQUaJeb1EXeuti4A/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
