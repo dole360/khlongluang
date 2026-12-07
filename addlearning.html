@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <script src="../sites-config.js?v=20260930-central-2"></script>
+  <script src="../site-bootstrap.js?v=20260930-isolation-2"></script>
+
+    <script src="app-config.js?v=20260901-central-api-1"></script>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>จัดการแหล่งส่งเสริมการอ่านในชุมชน</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;background:#eef2f7;font-family:Arial,sans-serif;overflow:hidden}
+    .admin-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+    .frame-loading{position:fixed;z-index:2;inset:0;display:grid;place-items:center;background:#eef2f7;color:#334155;text-align:center;transition:opacity .2s ease,visibility .2s ease}
+    .frame-loading.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .spinner{width:44px;height:44px;margin:0 auto 14px;border:4px solid #cbd5e1;border-top-color:#dc2626;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+  <link rel="stylesheet" href="theme-modern.css?v=20260902-1">
+
+  <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-2">
+  <script>window.LP360_TEMPLATE_SITE="library";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:LIBRARY:mysiteAdminToken";</script>
+  <script src="template-switcher.js?v=20260924-popup-template1-v2"></script>
+</head>
+<body class="theme-v2">
+  <div id="frameLoading" class="frame-loading">
+    <div><div class="spinner"></div><strong>กำลังเปิดระบบจัดการแหล่งส่งเสริมการอ่านในชุมชน...</strong></div>
+  </div>
+  <iframe
+    id="learningAdminFrame"
+    class="admin-frame"
+    src="about:blank"
+    title="จัดการแหล่งส่งเสริมการอ่านในชุมชน"
+    allow="clipboard-read; clipboard-write"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <script>
+    const learningAdminFrame = document.getElementById('learningAdminFrame');
+    learningAdminFrame.addEventListener('load',function(){
+      if (learningAdminFrame.src === 'about:blank') return;
+      document.getElementById('frameLoading').classList.add('is-hidden');
+    });
+    const readingApiUrl = window.APP_CONFIG.API_URL;
+    const readingApiOrigin = new URL(readingApiUrl, window.location.href).origin;
+
+    function isReadingAdminFrame(event) {
+      const googleFrame = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin);
+      if (!googleFrame && event.origin !== readingApiOrigin) return false;
+      let source = event.source;
+      for (let depth = 0; source && depth < 4; depth++) {
+        if (source === learningAdminFrame.contentWindow) return true;
+        const parent = source.parent;
+        if (parent === source) break;
+        source = parent;
+      }
+      return false;
+    }
+
+    window.addEventListener('message', async event => {
+      const request = event.data;
+      if (!request || request.type !== 'lp360-reading-upload' || !isReadingAdminFrame(event)) return;
+
+      const result = { type: 'lp360-reading-upload-result', id: request.id };
+      try {
+        const token = sessionStorage.getItem('LP360:LIBRARY:mysiteAdminToken');
+        if (!token) throw new Error('กรุณาเข้าสู่ระบบผู้ดูแลจากหน้าหลักของเว็บไซต์ห้องสมุด');
+        const response = await fetch(readingApiUrl, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            mode: 'readingimageupload', token,
+            field: request.field, filename: request.filename, dataUrl: request.dataUrl
+          })
+        });
+        if (!response.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ (' + response.status + ')');
+        const data = await response.json();
+        if (!data.success || !data.url) throw new Error(data.message || 'อัปโหลดรูปไม่สำเร็จ');
+        result.url = data.url;
+      } catch (error) {
+        result.error = error.message;
+      }
+      event.source.postMessage(result, event.origin);
+    });
+
+    learningAdminFrame.src = readingApiUrl + '?page=admin';
+  </script>
+</body>
+</html>

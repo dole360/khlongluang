@@ -1,0 +1,8 @@
+LP360 CENTRAL CONFIG
+
+- /index.html = district
+- /pongyangkhok/, /nonglom/, /maesan/, /special14/, /wokaew/, /wiangtan/, /hangchat/, /special13/ = tambol
+- /library/ = library
+- /user/1.html ถึง /user/8.html = หน้า User
+- /sites-config.js = ตั้งค่า URL, SEO และ CACHE_PREFIX
+- /site-bootstrap.js = แยกพื้นที่จัดเก็บของแต่ละเว็บไซต์
