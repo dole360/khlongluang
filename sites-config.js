@@ -13,32 +13,32 @@
   // User 2-25: ใส่ EXEC_URL เมื่อพร้อมใช้งาน; หากว่างจะแสดงข้อความแจ้งให้กำหนดค่า
   const USER_PAGES = Object.freeze({
     '1': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwbMHeqS3cH5Tvx_BwLc3bAQ8bmhwPhImG-UT9Moib937vboK8TvKegzaz4KQi-iBuE/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzHEnC3rngSs5JEyPtou9atNhPL8zUFQVo75uUl6t54wPxi5w_h_iP7SrDrmGTqeYLH/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลห้างฉัตร',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลห้างฉัตร'
     }),
     '2': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycby1sGr8qgr9ryMnk-0fmqoyJKuhMPQTyo0QBKt9c78m28gKIY7dnDsXXA8kd1b4fqF8/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzwZKKsH1cAWGY6nC8q9Gj_sjX_48xmK8WrT2eEZ6_hpHpkB2lpRMN51RiQ8rhKhQRVzQ/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลหนองหล่ม',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลหนองหล่ม'
     }),
     '3': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxdNqUiDi_N8GL8W2SfOhtmHcDqaNLXNLIUGtwYhM6sIS5VkNhTIMEzVJ4RKLZJN4fU/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbw5EDAaEvbuCqiNlk_XcKZsHgfx6LSpmaw6NXjwB_ZjPIFr619aNc41d8A6Kw82QCY/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลเมืองยาว',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลเมืองยาว'
     }),
     '4': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbypJxBzEH53teGRI4YE4UQ_u41CpnViL0TUdFIJmuzlwOZxJHOnFrDhIa6_JNO0rNFOfQ/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzYFzlmG_eY6NWsjmudMe-zN8IgcKqinhz2Mb_hIB4Z36O2nbkhTKZY381MmOGfFIW4/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลปงยางคก',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลปงยางคก'
     }),
     '5': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzIb1deACUce6gmOZFaLpwaTY5Ml_7ezss4s9OSxEXP8fsX-iNhdq7jerjJEJMU5pY/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxX3lSRbyZwahwHxczANk5hlwSa3XbP1XbnbryzVZp7hHxSw9bG7cWe33P_1jFyhe7tNQ/exec',
       SEO_TITLE: 'ศกร.ตำบลเวียงตาล',
       SEO_DESCRIPTION: 'ศกร.ตำบลเวียงตาล'
     }),
     '6': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxQWVpOW7zzAxwB8BaJGtMt2opsim0dSqPrKQ5fvSVvFYZ0G56RxNF0a1v0SSbcZgW4ww/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwatFx9lVrooFcNDL7hfY6pP_N3engG8MUcvaA3iXmE1d0jtMQQSKoNo5F29NNbqfrthw/exec',
       SEO_TITLE: 'ศกร.ตำบลแม่สัน',
       SEO_DESCRIPTION: 'ศกร.ตำบลแม่สัน'
     }),
@@ -48,35 +48,21 @@
       SEO_DESCRIPTION: 'ศกร.ตำบลวอแก้ว'
     }),
     '8': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbyfIJxsSE_q-UkgDtmofKCZHh7woU2-fYoljTuTlmHRXU5rplhWS5EDmvxEM9Lz-xgsyw/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbyJnx7v1YIMVrVcs15VMTUBQemb36cJmcusSKb_x17IebH_lyBz7SPQkVjYEfIcb-ra/exec',
       SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ ที่ 13',
       SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ ที่ 13'
     }),
         '9': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwabWdWDJM3fbyc5E_ap83xmGfgYmS6aU9ktVWNwKgs-Ylv0LJ7-aKrUaNsQzaSdYkt/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbx3jOh5r5J3uiOrj1q-AaHUMDBC1TU-NnJ0n2IuuatU5b_0NH8zK0RbeYXSu1CEy-fZ/exec',
       SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ14',
       SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ14'
     }),
         '10': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbzVwrUCRwgDoCBjrVWziG4tgBsBVD-LLi77bRJrKZ2OLmyd0XXhzVLSeWdCxyZrGAxeNg/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycby8jnfedxwifRyi_QN_Tlnm2Hfhkabpqh0XV2aRCSLuFQr84W8wHz0g9uKzRW9gdRJ7/exec',
       SEO_TITLE: 'ส่งเสริมการรู้หนังสือ',
       SEO_DESCRIPTION: 'ส่งเสริมการรู้หนังสือ'
     }),
-        '11': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxBtAHhVxne92LmCPzjTlUEX0i-2dgegIhr-YMzY27NP1o9vaIg_xP1AxwtNLSc0PZiNQ/exec',
-      SEO_TITLE: 'ส่งเสริมการเรียนรู้หนังสือ',
-      SEO_DESCRIPTION: 'ส่งเสริมการเรียนรู้หนังสือ'
-    }),
-        '12': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxCpcYof3AcajHQaTe4MJq1SHbLz9YiN9ZbFlo3UHRydB_Jn0m5o9thEJbgtaUQYXTW/exec',
-      SEO_TITLE: 'ห้องสมุดประชาชนอำเภอห้างฉัตร',
-      SEO_DESCRIPTION: 'ห้องสมุดประชาชนอำเภอห้างฉัตร'
-    }),
-    '13': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbw72rmp7Cq2l6w2xxY5uejDYTOAoXzI7ZH0B2Fvj-28Nc3TkuE6Kxb_zvXSGDq8kRvC/exec',
-      SEO_TITLE: 'แอดมินอำเภอ',
-      SEO_DESCRIPTION: 'แอดมินอำเภอ'
-    }),
+
   });
 
   const SITES = Object.freeze({
