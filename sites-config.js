@@ -14,53 +14,53 @@
   const USER_PAGES = Object.freeze({
     '1': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzHEnC3rngSs5JEyPtou9atNhPL8zUFQVo75uUl6t54wPxi5w_h_iP7SrDrmGTqeYLH/exec',
-      SEO_TITLE: 'ศกร.ระดับตำบลห้างฉัตร',
-      SEO_DESCRIPTION: 'ศกร.ระดับตำบลห้างฉัตร'
+      SEO_TITLE: 'ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง',
+      SEO_DESCRIPTION: 'ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง'
     }),
     '2': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzwZKKsH1cAWGY6nC8q9Gj_sjX_48xmK8WrT2eEZ6_hpHpkB2lpRMN51RiQ8rhKhQRVzQ/exec',
-      SEO_TITLE: 'ศกร.ระดับตำบลหนองหล่ม',
-      SEO_DESCRIPTION: 'ศกร.ระดับตำบลหนองหล่ม'
+      SEO_TITLE: 'ศูนย์การเรียนรู้ระดับตำบลคลองสอง',
+      SEO_DESCRIPTION: 'ศูนย์การเรียนรู้ระดับตำบลคลองสอง'
     }),
     '3': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbw5EDAaEvbuCqiNlk_XcKZsHgfx6LSpmaw6NXjwB_ZjPIFr619aNc41d8A6Kw82QCY/exec',
-      SEO_TITLE: 'ศกร.ระดับตำบลเมืองยาว',
-      SEO_DESCRIPTION: 'ศกร.ระดับตำบลเมืองยาว'
+      SEO_TITLE: 'ศรช.คลองหลวง',
+      SEO_DESCRIPTION: 'ศรช.คลองหลวง'
     }),
     '4': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbzYFzlmG_eY6NWsjmudMe-zN8IgcKqinhz2Mb_hIB4Z36O2nbkhTKZY381MmOGfFIW4/exec',
-      SEO_TITLE: 'ศกร.ระดับตำบลปงยางคก',
-      SEO_DESCRIPTION: 'ศกร.ระดับตำบลปงยางคก'
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองสาม',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสาม'
     }),
     '5': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbxX3lSRbyZwahwHxczANk5hlwSa3XbP1XbnbryzVZp7hHxSw9bG7cWe33P_1jFyhe7tNQ/exec',
-      SEO_TITLE: 'ศกร.ตำบลเวียงตาล',
-      SEO_DESCRIPTION: 'ศกร.ตำบลเวียงตาล'
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองสาม',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสาม'
     }),
     '6': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbwatFx9lVrooFcNDL7hfY6pP_N3engG8MUcvaA3iXmE1d0jtMQQSKoNo5F29NNbqfrthw/exec',
-      SEO_TITLE: 'ศกร.ตำบลแม่สัน',
-      SEO_DESCRIPTION: 'ศกร.ตำบลแม่สัน'
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองสี่',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสี่'
     }),
     '7': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwclc3hci3GXoGLquctzSeD1MpwKxITrndks30ubt6EndwkYuy1GMAHYht7tsTdOsp_cg/exec',
-      SEO_TITLE: 'ศกร.ตำบลวอแก้ว',
-      SEO_DESCRIPTION: 'ศกร.ตำบลวอแก้ว'
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycby9orSkhfRdbVfttXbVp7zQEmLLd-mfN3Vh-tJZyU1QMtexC2LFlkW6XTmCrMz0B8o3MQ/exec',
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองห้า',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองห้า'
     }),
     '8': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbyJnx7v1YIMVrVcs15VMTUBQemb36cJmcusSKb_x17IebH_lyBz7SPQkVjYEfIcb-ra/exec',
-      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ ที่ 13',
-      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ ที่ 13'
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองหก',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองหก'
     }),
         '9': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycbx3jOh5r5J3uiOrj1q-AaHUMDBC1TU-NnJ0n2IuuatU5b_0NH8zK0RbeYXSu1CEy-fZ/exec',
-      SEO_TITLE: 'กลุ่มเป้าหมายพิเศษ14',
-      SEO_DESCRIPTION: 'กลุ่มเป้าหมายพิเศษ14'
+      SEO_TITLE: 'ศกร.ระดับตำบลคลองเจ็ด',
+      SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองเจ็ด'
     }),
         '10': Object.freeze({
       EXEC_URL: 'https://script.google.com/macros/s/AKfycby8jnfedxwifRyi_QN_Tlnm2Hfhkabpqh0XV2aRCSLuFQr84W8wHz0g9uKzRW9gdRJ7/exec',
-      SEO_TITLE: 'ส่งเสริมการรู้หนังสือ',
-      SEO_DESCRIPTION: 'ส่งเสริมการรู้หนังสือ'
+      SEO_TITLE: 'ศรช.คลองหลวง',
+      SEO_DESCRIPTION: 'ศรช.คลองหลวง'
     }),
 
   });
