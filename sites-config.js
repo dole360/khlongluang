@@ -74,101 +74,85 @@
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
       CACHE_PREFIX: "LP360:TAMBOL:district:"
     }),
-    "pongyangkhok": Object.freeze({
+    "khlong1": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwSqPBQQP9m6hacRJ2viVnBjy6ZZpjhbUlUN3mZ_xRvToT7Tv7d-T-oTkSpMMwP0AscdA/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx9EEgCLXCngXdCv0nWZiJ-RE-d0DyDpmvQrGyIKXE0ngtGP7GL6FvQGrk_QYn4_l6ZhQ/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:pongyangkhok:"
+      CACHE_PREFIX: "LP360:TAMBOL:khlong1:"
     }),
-    "nonglom": Object.freeze({
+    "khlong2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ระดับตำบลหนองหล่ม",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwmf4Krh-eq7p4mfOpNQaoFAyEjy3kLtniY0Zi1iU3vhd-R2L8JOKTL0JGI9KK-UXC-pA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycby1sGr8qgr9ryMnk-0fmqoyJKuhMPQTyo0QBKt9c78m28gKIY7dnDsXXA8kd1b4fqF8/exec",
-      CACHE_PREFIX: "LP360:TAMBOL::"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong2:"
     }),
-    "maesan": Object.freeze({
+    "khlong3a": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ตำบลแม่สัน",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbxpGtsG5rVBpr6Y4vdqhIfVDB9tMXOr280MmxnWBvQJKPMAuzK5JE83b6uMEqdgfg2PGA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxQWVpOW7zzAxwB8BaJGtMt2opsim0dSqPrKQ5fvSVvFYZ0G56RxNF0a1v0SSbcZgW4ww/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:maesan:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong3a:"
     }),
-    "special14": Object.freeze({
+    "khlong3b": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "กลุ่มเป้าหมายพิเศษ 14",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbw2Py9HNXHz42qNgjDXDp5Cvf6b89aTG4UqqWuDo0kR7zbPJgx8lONiCFfTsww9D3FSDA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwabWdWDJM3fbyc5E_ap83xmGfgYmS6aU9ktVWNwKgs-Ylv0LJ7-aKrUaNsQzaSdYkt/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:special14:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong3b:"
     }),
-    "wokaew": Object.freeze({
+    "khlong4": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ระดับตำบลวอแก้ว",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzqr4Gg378jEQJ6W328QF_AALp-tFyM3k1AFHFpMzQgRRDmxL8hUDVkX8okjB5rvsPQ/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwclc3hci3GXoGLquctzSeD1MpwKxITrndks30ubt6EndwkYuy1GMAHYht7tsTdOsp_cg/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:wokaew:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong4:"
     }),
-    "wiangtan": Object.freeze({
+    "khlong5": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ตำบลเวียงตาล",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwKfPh7KzT3f6LZuT5b2a8oWmrzDmthNib_kjjt8US08codPMoroDrD-bFfRlRHMgQ/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzIb1deACUce6gmOZFaLpwaTY5Ml_7ezss4s9OSxEXP8fsX-iNhdq7jerjJEJMU5pY/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:wiangtan:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong5:"
     }),
-    "hangchat": Object.freeze({
+    "khlong6": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ระดับตำบลห้างฉัตร",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbxGglFoY0BrgFIITpsST5Jf2-q3XAKCT3mlJetbNCh_oJrssxPrEt6ZRMFLrFfZZKG1kw/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwbMHeqS3cH5Tvx_BwLc3bAQ8bmhwPhImG-UT9Moib937vboK8TvKegzaz4KQi-iBuE/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:hangchat:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong6:"
     }),
-    "mueangyao": Object.freeze({
+    "khlong7": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ระดับตำบลเมืองยาว",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyDRFo3P59Rpo0bzg-NQcdfvxBwNzqOy3cAuV7NLiWJVTtV7Zg9yN4dOOFXNcl_aEmCvA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxdNqUiDi_N8GL8W2SfOhtmHcDqaNLXNLIUGtwYhM6sIS5VkNhTIMEzVJ4RKLZJN4fU/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:mueangyao:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlong7:"
     }),
-    "special13": Object.freeze({
+    "khlongluang1": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "กลุ่มเป้าหมายพิเศษ ที่ 13",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwZN2rsGxjOvdjeMWwS9UNkNxS4m-E8hWEL3zBMU00tAxx6dS2d-kaCjr09g7eIaajcPw/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbyfIJxsSE_q-UkgDtmofKCZHh7woU2-fYoljTuTlmHRXU5rplhWS5EDmvxEM9Lz-xgsyw/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:special13:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlongluang1:"
     }),
-        "admin": Object.freeze({
+        "khlongluang2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "แอดมินอำเภอ",
+      SEO_TITLE: "",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwErjJ6GkhUZjmul9yRJmCTamiB9tp-5ydb7Wj9Znw5BaZaFlUG70cNpl0VOZ2iOsGG/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw72rmp7Cq2l6w2xxY5uejDYTOAoXzI7ZH0B2Fvj-28Nc3TkuE6Kxb_zvXSGDq8kRvC/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:admin:"
-    }),
-        "literacypromotion1": Object.freeze({
-      SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ส่งเสริมการรู้หนังสือ1",
-      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwX1Tpov2Ftt_l45c8jfYfw0XAd9T33Za_kEK8y6XjYCQDPgXq_Ln3l4rmINsDq-t0F/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzVwrUCRwgDoCBjrVWziG4tgBsBVD-LLi77bRJrKZ2OLmyd0XXhzVLSeWdCxyZrGAxeNg/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:literacypromotion1:"
-    }),
-        "literacypromotion2": Object.freeze({
-      SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ส่งเสริมการเรียนรู้หนังสือ",
-      SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwQdZszEYFgLjfOIjvhzFCs8atkpt1DdL6NVRDYyJwWPz8UQX1M13ZDeGdVjlMO13R0/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxBtAHhVxne92LmCPzjTlUEX0i-2dgegIhr-YMzY27NP1o9vaIg_xP1AxwtNLSc0PZiNQ/exec",
-      CACHE_PREFIX: "LP360:TAMBOL:literacypromotion2:"
+      MAIN_EXEC_URL: "",
+      STUDENT_PROFILE_EXEC_URL: "",
+      CACHE_PREFIX: "LP360:TAMBOL:khlongluang2:"
     }),
     library: Object.freeze({
       SITE_TYPE: 'LIBRARY',
