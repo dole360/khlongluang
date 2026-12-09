@@ -172,9 +172,9 @@
     }),
     library: Object.freeze({
       SITE_TYPE: 'LIBRARY',
-      SEO_TITLE: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
-      SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxEpMfKbO7Pk9DsSsSvLGF20oKR4r9DGJ5LYIg9132DRPq7FZmeFJnKpjlwAT03Umk/exec',
+      SEO_TITLE: "ห้องสมุดประชาชนอำเภอคลองหลวง",
+      SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอคลองหลวง",
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwEyW2Ae4hQL-elwkFIxTwwFOXG2vOdVDmlTRYQOsxUdeZ06SunlTv9r9PdZIto7Xxhjg/exec',
       CACHE_PREFIX: 'LP360:LIBRARY:MAIN:'
     }),
   });
