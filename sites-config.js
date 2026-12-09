@@ -70,16 +70,16 @@
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอคลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby8A1IdX0xUkFXZ5WIBQ9bNdALz3TrQvPUpHlTl3tGcnPPkrcCkk9WQUaJeb1EXeuti4A/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyl-9SQIf_qgv7ZQAZi_cjMcpV5Dbu-YbFAmS-URqBo5D1Ocn-nH9h-lYTgDStv18h1/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
       CACHE_PREFIX: "LP360:TAMBOL:district:"
     }),
     "pongyangkhok": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศกร.ระดับตำบลปงยางคก",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbw4QQOpxpvQ0W7pPfwnUnM0lwJvY8lQmAbPNv-2c7RJxnqObMwZT09YNd8odY3g5dDing/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbypJxBzEH53teGRI4YE4UQ_u41CpnViL0TUdFIJmuzlwOZxJHOnFrDhIa6_JNO0rNFOfQ/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwSqPBQQP9m6hacRJ2viVnBjy6ZZpjhbUlUN3mZ_xRvToT7Tv7d-T-oTkSpMMwP0AscdA/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx9EEgCLXCngXdCv0nWZiJ-RE-d0DyDpmvQrGyIKXE0ngtGP7GL6FvQGrk_QYn4_l6ZhQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:pongyangkhok:"
     }),
     "nonglom": Object.freeze({
@@ -172,9 +172,9 @@
     }),
     library: Object.freeze({
       SITE_TYPE: 'LIBRARY',
-      SEO_TITLE: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
-      SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอห้างฉัตร",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxEpMfKbO7Pk9DsSsSvLGF20oKR4r9DGJ5LYIg9132DRPq7FZmeFJnKpjlwAT03Umk/exec',
+      SEO_TITLE: "ห้องสมุดประชาชนอำเภอคลองหลวง",
+      SEO_DESCRIPTION: "ห้องสมุดประชาชนอำเภอคลองหลวง",
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwEyW2Ae4hQL-elwkFIxTwwFOXG2vOdVDmlTRYQOsxUdeZ06SunlTv9r9PdZIto7Xxhjg/exec',
       CACHE_PREFIX: 'LP360:LIBRARY:MAIN:'
     }),
   });
