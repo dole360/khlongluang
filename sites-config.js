@@ -79,79 +79,79 @@
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwSqPBQQP9m6hacRJ2viVnBjy6ZZpjhbUlUN3mZ_xRvToT7Tv7d-T-oTkSpMMwP0AscdA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx9EEgCLXCngXdCv0nWZiJ-RE-d0DyDpmvQrGyIKXE0ngtGP7GL6FvQGrk_QYn4_l6ZhQ/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzHEnC3rngSs5JEyPtou9atNhPL8zUFQVo75uUl6t54wPxi5w_h_iP7SrDrmGTqeYLH/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong1:"
     }),
     "khlong2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสอง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzukHFrp0PH9uoi_pIh9EuYHGYBfdQ331fDEzhFRClXURXsCUOgnfng1tR6Bg1qyKCdsA/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzwZKKsH1cAWGY6nC8q9Gj_sjX_48xmK8WrT2eEZ6_hpHpkB2lpRMN51RiQ8rhKhQRVzQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong2:"
     }),
     "khlong3a": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwOOFgE3UZongz1kbMenxlUc93I99W0wG9yT0hI7tiNEVyC0YFom0ijAKAi817YG_Skrg/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzYFzlmG_eY6NWsjmudMe-zN8IgcKqinhz2Mb_hIB4Z36O2nbkhTKZY381MmOGfFIW4/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong3a:"
     }),
     "khlong3b": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศรช.คลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbywHVAuGYx609SkNzM0H5YEHVHe0ZLUYnJS0_EAG0QwsnytiyZn_NhXcaX8UEwTUXxOyA/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxX3lSRbyZwahwHxczANk5hlwSa3XbP1XbnbryzVZp7hHxSw9bG7cWe33P_1jFyhe7tNQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong3b:"
     }),
     "khlong4": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสี่",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwzWBfFZZIxAAjsm6M4pjJ8zlESCqlDcyIXHtfAlV25BqK7jk9RyJ0Ljkd7t4QzX2w/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwatFx9lVrooFcNDL7hfY6pP_N3engG8MUcvaA3iXmE1d0jtMQQSKoNo5F29NNbqfrthw/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong4:"
     }),
     "khlong5": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองห้า",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby-SBHzMOEq-bbUDnST6tHkA-bL15ZXt2aZodEz-zf3gDhnp1cVd3JsLpCThH52aXJX/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycby9orSkhfRdbVfttXbVp7zQEmLLd-mfN3Vh-tJZyU1QMtexC2LFlkW6XTmCrMz0B8o3MQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong5:"
     }),
     "khlong6": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหก",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbz1XSp1SCDG3o-z7rh__YOEuysqDKzGxxkeDhDm9R3-kwj1jov_RP5tVIs-i6Dk8JLPqw/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbyJnx7v1YIMVrVcs15VMTUBQemb36cJmcusSKb_x17IebH_lyBz7SPQkVjYEfIcb-ra/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong6:"
     }),
     "khlong7": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองเจ็ด",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwDcTai95rxR8vYrrLhMQlZZ1Z_MAYaYT-TFtIKxsE5yKplKMBM_OCG6g5NgbRlCL4/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx3jOh5r5J3uiOrj1q-AaHUMDBC1TU-NnJ0n2IuuatU5b_0NH8zK0RbeYXSu1CEy-fZ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong7:"
     }),
     "khlongluang1": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศรช.คลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzxfN-_qLY_LpVJ03KDiUXmstRuxUaNhxye86mP3XKjGM0sG5nLpP24tyqYuBFQ0wctqQ/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw5EDAaEvbuCqiNlk_XcKZsHgfx6LSpmaw6NXjwB_ZjPIFr619aNc41d8A6Kw82QCY/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlongluang1:"
     }),
         "khlongluang2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศรช.คลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "",
-      STUDENT_PROFILE_EXEC_URL: "",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzan_27eZYzUfL80R8815FiW0FjtjgohVTo54oHXfAMvl_bVCOLlhztKB_2GSlIg2Z9fQ/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycby8jnfedxwifRyi_QN_Tlnm2Hfhkabpqh0XV2aRCSLuFQr84W8wHz0g9uKzRW9gdRJ7/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlongluang2:"
     }),
     library: Object.freeze({
