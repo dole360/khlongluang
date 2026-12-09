@@ -84,7 +84,7 @@
     }),
     "khlong2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสอง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -92,7 +92,7 @@
     }),
     "khlong3a": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -100,7 +100,7 @@
     }),
     "khlong3b": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศรช.คลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -108,7 +108,7 @@
     }),
     "khlong4": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสี่",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -116,7 +116,7 @@
     }),
     "khlong5": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองห้า",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -124,7 +124,7 @@
     }),
     "khlong6": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหก",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -132,7 +132,7 @@
     }),
     "khlong7": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองเจ็ด",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -140,7 +140,7 @@
     }),
     "khlongluang1": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "กลุ่มเป้าหมายพิเศษ ที่ 13",
+      SEO_TITLE: "ศรช.คลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
@@ -148,7 +148,7 @@
     }),
         "khlongluang2": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "",
+      SEO_TITLE: "ศรช.คลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "",
       STUDENT_PROFILE_EXEC_URL: "",
