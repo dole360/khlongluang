@@ -2,8 +2,8 @@
 
 <html lang="th">
 <head>
-  <script src="../sites-config.js?v=20260930-central-2"></script>
-  <script src="../site-bootstrap.js?v=20260930-isolation-2"></script>
+  <script src="./sites-config.js?v=20261210-1"></script>
+  <script src="./site-bootstrap.js?v=20261210-1"></script>
 
     <script src="app-config.js?v=20260901-central-api-1"></script>
 <meta charset="UTF-8" />
@@ -31,7 +31,7 @@
     // 2) preload Hero ล่าสุดจาก cache ทันทีในครั้งถัดไป
     // 3) homefast เดิมยังทำงานต่อครบทุก section
     (function () {
-      var NS = "LP360:LIBRARY:";
+      var NS = window.APP_CONFIG.CACHE_PREFIX;
       var API = window.APP_CONFIG.API_URL;
       var cacheKey = NS + 'SITE_FAST:homefast-v15-seo-t3t4-20261004';
       var heroKey = NS + 'CRITICAL_IMAGE:hero-v1';
