@@ -70,7 +70,7 @@
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอคลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby8A1IdX0xUkFXZ5WIBQ9bNdALz3TrQvPUpHlTl3tGcnPPkrcCkk9WQUaJeb1EXeuti4A/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyl-9SQIf_qgv7ZQAZi_cjMcpV5Dbu-YbFAmS-URqBo5D1Ocn-nH9h-lYTgDStv18h1/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
       CACHE_PREFIX: "LP360:TAMBOL:district:"
     }),
@@ -79,7 +79,7 @@
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองหนึ่ง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwSqPBQQP9m6hacRJ2viVnBjy6ZZpjhbUlUN3mZ_xRvToT7Tv7d-T-oTkSpMMwP0AscdA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzHEnC3rngSs5JEyPtou9atNhPL8zUFQVo75uUl6t54wPxi5w_h_iP7SrDrmGTqeYLH/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx9EEgCLXCngXdCv0nWZiJ-RE-d0DyDpmvQrGyIKXE0ngtGP7GL6FvQGrk_QYn4_l6ZhQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:pongyangkhok:"
     }),
     "nonglom": Object.freeze({
