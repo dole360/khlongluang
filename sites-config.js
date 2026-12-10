@@ -110,7 +110,7 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสี่",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwzWBfFZZIxAAjsm6M4pjJ8zlESCqlDcyIXHtfAlV25BqK7jk9RyJ0Ljkd7t4QzX2w/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbx5m8S5hSPgrxzfvnp30_exUVrWA7GNELAYIFIcp_k21a9UMN7eqHD0WrZDHwL8ynJH/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbz9F5kozDQxRSiLwj-51ZVq3fTpZcTwh6sb_urIxDlEAF-XRia3a_IlQ4FSZepm7M6fbA/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong4:"
     }),
