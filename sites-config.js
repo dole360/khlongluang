@@ -92,7 +92,7 @@
     }),
     "khlong3a": Object.freeze({
       SITE_TYPE: 'TAMBOL',
-      SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสาม",
+      SEO_TITLE: "ศกร.ระดับตำบลคลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwOOFgE3UZongz1kbMenxlUc93I99W0wG9yT0hI7tiNEVyC0YFom0ijAKAi817YG_Skrg/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzYFzlmG_eY6NWsjmudMe-zN8IgcKqinhz2Mb_hIB4Z36O2nbkhTKZY381MmOGfFIW4/exec",
@@ -103,7 +103,7 @@
       SEO_TITLE: "ศรช.คลองสาม",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbywHVAuGYx609SkNzM0H5YEHVHe0ZLUYnJS0_EAG0QwsnytiyZn_NhXcaX8UEwTUXxOyA/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxX3lSRbyZwahwHxczANk5hlwSa3XbP1XbnbryzVZp7hHxSw9bG7cWe33P_1jFyhe7tNQ/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbxghBOjCiUQuKD3iuecwg0J1Jon83BUXU6bdGb8G7JNrBcXxOTeYOMEeypw4iL4ezLCew/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong3b:"
     }),
     "khlong4": Object.freeze({
@@ -111,7 +111,7 @@
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสี่",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
       MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbwzWBfFZZIxAAjsm6M4pjJ8zlESCqlDcyIXHtfAlV25BqK7jk9RyJ0Ljkd7t4QzX2w/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbwatFx9lVrooFcNDL7hfY6pP_N3engG8MUcvaA3iXmE1d0jtMQQSKoNo5F29NNbqfrthw/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbz9F5kozDQxRSiLwj-51ZVq3fTpZcTwh6sb_urIxDlEAF-XRia3a_IlQ4FSZepm7M6fbA/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong4:"
     }),
     "khlong5": Object.freeze({
