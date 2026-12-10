@@ -86,7 +86,7 @@
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศูนย์การเรียนรู้ระดับตำบลคลองสอง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์การเรียนรู้ระดับตำบล เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbzukHFrp0PH9uoi_pIh9EuYHGYBfdQ331fDEzhFRClXURXsCUOgnfng1tR6Bg1qyKCdsA/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycby5-vopYAKTOD27-PwWVQsMNDDNQm275tFeguBD5D--kXD8O-OuPOkgl-KOkSf4KcyP9g/exec",
       STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbzwZKKsH1cAWGY6nC8q9Gj_sjX_48xmK8WrT2eEZ6_hpHpkB2lpRMN51RiQ8rhKhQRVzQ/exec",
       CACHE_PREFIX: "LP360:TAMBOL:khlong2:"
     }),
