@@ -33,7 +33,7 @@
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสาม'
     }),
     '5': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxX3lSRbyZwahwHxczANk5hlwSa3XbP1XbnbryzVZp7hHxSw9bG7cWe33P_1jFyhe7tNQ/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbxghBOjCiUQuKD3iuecwg0J1Jon83BUXU6bdGb8G7JNrBcXxOTeYOMEeypw4iL4ezLCew/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลคลองสาม',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสาม'
     }),
