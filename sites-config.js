@@ -70,8 +70,8 @@
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอคลองหลวง",
       SEO_DESCRIPTION: "เว็บไซต์ศูนย์ส่งเสริมการเรียนรู้ระดับอำเภอ",
-      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyGRs8U6Y_90v4vp-b89DbPys6XdK10wNfk6wr9GlOodS56eCmt9mRAQaor06sPXSyw/exec",
-      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbw9ourqT659L5vj24ghnS9JZSDbYVl-b_Z_BrjZZ1hE9aFYa0unSwFVLDqmmJ4GgtbLiw/exec",
+      MAIN_EXEC_URL: "https://script.google.com/macros/s/AKfycbyl-9SQIf_qgv7ZQAZi_cjMcpV5Dbu-YbFAmS-URqBo5D1Ocn-nH9h-lYTgDStv18h1/exec",
+      STUDENT_PROFILE_EXEC_URL: "https://script.google.com/macros/s/AKfycbx9EEgCLXCngXdCv0nWZiJ-RE-d0DyDpmvQrGyIKXE0ngtGP7GL6FvQGrk_QYn4_l6ZhQ/exec",
       CACHE_PREFIX: "LP360:DISTRICT:"
     }),
     "khlong1": Object.freeze({
