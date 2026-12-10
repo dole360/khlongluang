@@ -38,7 +38,7 @@
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสาม'
     }),
     '6': Object.freeze({
-      EXEC_URL: 'https://script.google.com/macros/s/AKfycbwatFx9lVrooFcNDL7hfY6pP_N3engG8MUcvaA3iXmE1d0jtMQQSKoNo5F29NNbqfrthw/exec',
+      EXEC_URL: 'https://script.google.com/macros/s/AKfycbz9F5kozDQxRSiLwj-51ZVq3fTpZcTwh6sb_urIxDlEAF-XRia3a_IlQ4FSZepm7M6fbA/exec',
       SEO_TITLE: 'ศกร.ระดับตำบลคลองสี่',
       SEO_DESCRIPTION: 'ศกร.ระดับตำบลคลองสี่'
     }),
