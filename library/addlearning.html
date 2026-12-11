@@ -16,18 +16,6 @@
     .frame-loading.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     .spinner{width:44px;height:44px;margin:0 auto 14px;border:4px solid #cbd5e1;border-top-color:#dc2626;border-radius:50%;animation:spin .8s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
-
-    #readingAdminLogin{width:min(420px,calc(100% - 32px));max-width:420px;border:0;border-radius:16px;padding:24px;box-shadow:0 18px 55px #0f172a40;color:#0f172a;background:#fff;font:15px/1.5 Arial,sans-serif}
-    #readingAdminLogin::backdrop{background:#0f172a80}
-    #readingAdminLogin h2{margin:0 0 8px;font-size:21px}
-    #readingAdminLogin p{margin:0 0 16px;color:#475569}
-    #readingAdminLogin label{display:block;font-weight:bold;margin-top:12px}
-    #readingAdminLogin input{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-    #readingAdminLogin .reading-login-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
-    #readingAdminLogin button{padding:10px 14px;border:0;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}
-    #readingLoginSubmit{background:#0f172a;color:#fff}
-    #readingLoginCancel{background:#e2e8f0;color:#334155}
-    #readingLoginStatus{color:#b91c1c;min-height:1.5em;margin-top:10px}
   </style>
   <link rel="stylesheet" href="theme-modern.css?v=20260902-1">
 
@@ -46,22 +34,6 @@
     title="จัดการแหล่งส่งเสริมการอ่านในชุมชน"
     allow="clipboard-read; clipboard-write"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
-  <dialog id="readingAdminLogin" aria-labelledby="readingAdminLoginTitle">
-    <form id="readingAdminLoginForm">
-      <h2 id="readingAdminLoginTitle">เข้าสู่ระบบเพื่ออัปโหลดรูป</h2>
-      <p>ใช้บัญชีผู้ดูแลห้องสมุดเดิมในหน้านี้ เมื่อเข้าสู่ระบบแล้วให้เลือกไฟล์รูปอีกครั้ง</p>
-      <label for="readingLoginUsername">Username</label>
-      <input id="readingLoginUsername" autocomplete="username" required>
-      <label for="readingLoginPassword">Password</label>
-      <input id="readingLoginPassword" type="password" autocomplete="current-password" required>
-      <div id="readingLoginStatus" role="status" aria-live="polite"></div>
-      <div class="reading-login-actions">
-        <button id="readingLoginCancel" type="button">ยกเลิก</button>
-        <button id="readingLoginSubmit" type="submit">เข้าสู่ระบบ</button>
-      </div>
-    </form>
-  </dialog>
   <script>
     const learningAdminFrame = document.getElementById('learningAdminFrame');
     learningAdminFrame.addEventListener('load',function(){
@@ -70,68 +42,6 @@
     });
     const readingApiUrl = window.APP_CONFIG.API_URL;
     const readingApiOrigin = new URL(readingApiUrl, window.location.href).origin;
-
-
-    const readingTokenKey = 'LP360:LIBRARY:mysiteAdminToken';
-    const readingNameKey = 'LP360:LIBRARY:mysiteAdminName';
-    const loginDialog = document.getElementById('readingAdminLogin');
-    const loginForm = document.getElementById('readingAdminLoginForm');
-    const loginUsername = document.getElementById('readingLoginUsername');
-    const loginPassword = document.getElementById('readingLoginPassword');
-    const loginStatus = document.getElementById('readingLoginStatus');
-    const loginSubmit = document.getElementById('readingLoginSubmit');
-    const loginCancel = document.getElementById('readingLoginCancel');
-    let loginBusy = false;
-
-    function openReadingLogin() {
-      if (loginDialog.open) return;
-      loginForm.reset();
-      loginStatus.textContent = '';
-      loginDialog.showModal();
-      loginUsername.focus();
-    }
-
-    loginCancel.addEventListener('click', () => {
-      if (!loginBusy) loginDialog.close();
-    });
-    loginDialog.addEventListener('cancel', event => {
-      if (loginBusy) event.preventDefault();
-    });
-    loginDialog.addEventListener('close', () => {
-      loginPassword.value = '';
-    });
-
-    loginForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (loginBusy) return;
-      loginBusy = true;
-      loginSubmit.disabled = loginCancel.disabled = true;
-      loginStatus.textContent = 'กำลังตรวจสอบบัญชีผู้ดูแล...';
-      try {
-        const response = await fetch(readingApiUrl, {
-          method: 'POST',
-          cache: 'no-store',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            mode: 'adminlogin',
-            username: loginUsername.value.trim(),
-            password: loginPassword.value
-          })
-        });
-        if (!response.ok) throw new Error('เข้าสู่ระบบไม่สำเร็จ (' + response.status + ')');
-        const data = await response.json();
-        if (!data.success || !data.token) throw new Error(data.message || 'เข้าสู่ระบบไม่สำเร็จ');
-        sessionStorage.setItem(readingTokenKey, data.token);
-        sessionStorage.setItem(readingNameKey, data.username || 'Admin');
-        loginDialog.close();
-      } catch (error) {
-        loginStatus.textContent = error.message || 'เข้าสู่ระบบไม่สำเร็จ';
-      } finally {
-        loginPassword.value = '';
-        loginBusy = false;
-        loginSubmit.disabled = loginCancel.disabled = false;
-      }
-    });
 
     function isReadingAdminFrame(event) {
       const googleFrame = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin);
@@ -152,32 +62,18 @@
 
       const result = { type: 'lp360-reading-upload-result', id: request.id };
       try {
-        const token = sessionStorage.getItem(readingTokenKey);
-        if (!token) {
-          openReadingLogin();
-          throw new Error('เข้าสู่ระบบในหน้าต่างนี้ แล้วเลือกไฟล์รูปอีกครั้ง');
-        }
         const response = await fetch(readingApiUrl, {
           method: 'POST',
           cache: 'no-store',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            mode: 'readingimageupload', token,
+            mode: 'readingimageupload',
             field: request.field, filename: request.filename, dataUrl: request.dataUrl
           })
         });
         if (!response.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ (' + response.status + ')');
         const data = await response.json();
-        if (!data.success || !data.url) {
-          const message = data.message || 'อัปโหลดรูปไม่สำเร็จ';
-          if (/Session หมดอายุ/i.test(message)) {
-            sessionStorage.removeItem(readingTokenKey);
-            sessionStorage.removeItem(readingNameKey);
-            openReadingLogin();
-            throw new Error('เข้าสู่ระบบในหน้าต่างนี้ แล้วเลือกไฟล์รูปอีกครั้ง');
-          }
-          throw new Error(message);
-        }
+        if (!data.success || !data.url) throw new Error(data.message || 'อัปโหลดรูปไม่สำเร็จ');
         result.url = data.url;
       } catch (error) {
         result.error = error.message;
