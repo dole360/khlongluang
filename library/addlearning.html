@@ -40,7 +40,50 @@
       if (learningAdminFrame.src === 'about:blank') return;
       document.getElementById('frameLoading').classList.add('is-hidden');
     });
-    learningAdminFrame.src = window.APP_CONFIG.API_URL + '?page=admin';
+    const readingApiUrl = window.APP_CONFIG.API_URL;
+    const readingApiOrigin = new URL(readingApiUrl, window.location.href).origin;
+
+    function isReadingAdminFrame(event) {
+      const googleFrame = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin);
+      if (!googleFrame && event.origin !== readingApiOrigin) return false;
+      let source = event.source;
+      for (let depth = 0; source && depth < 4; depth++) {
+        if (source === learningAdminFrame.contentWindow) return true;
+        const parent = source.parent;
+        if (parent === source) break;
+        source = parent;
+      }
+      return false;
+    }
+
+    window.addEventListener('message', async event => {
+      const request = event.data;
+      if (!request || request.type !== 'lp360-reading-upload' || !isReadingAdminFrame(event)) return;
+
+      const result = { type: 'lp360-reading-upload-result', id: request.id };
+      try {
+        const token = sessionStorage.getItem('LP360:LIBRARY:mysiteAdminToken');
+        if (!token) throw new Error('กรุณาเข้าสู่ระบบผู้ดูแลจากหน้าหลักของเว็บไซต์ห้องสมุด');
+        const response = await fetch(readingApiUrl, {
+          method: 'POST',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            mode: 'readingimageupload', token,
+            field: request.field, filename: request.filename, dataUrl: request.dataUrl
+          })
+        });
+        if (!response.ok) throw new Error('อัปโหลดรูปไม่สำเร็จ (' + response.status + ')');
+        const data = await response.json();
+        if (!data.success || !data.url) throw new Error(data.message || 'อัปโหลดรูปไม่สำเร็จ');
+        result.url = data.url;
+      } catch (error) {
+        result.error = error.message;
+      }
+      event.source.postMessage(result, event.origin);
+    });
+
+    learningAdminFrame.src = readingApiUrl + '?page=admin';
   </script>
 </body>
 </html>
