@@ -33,7 +33,7 @@
     (function () {
       var NS = window.APP_CONFIG.CACHE_PREFIX;
       var API = window.APP_CONFIG.API_URL;
-      var cacheKey = NS + 'SITE_FAST:homefast-v15-seo-t3t4-20261004';
+      var cacheKey = NS + 'SITE_FAST:homefast-v16:' + encodeURIComponent(API);
       var heroKey = NS + 'CRITICAL_IMAGE:hero-v1';
       var maxAge = 24 * 60 * 60 * 1000;
       var admin = false;
@@ -368,12 +368,15 @@
   }
 
     /* ลดงาน layout/paint ของส่วนล่างที่ยังไม่อยู่ในจอ */
-    #featured, #learningSourceBox, #bestPracticeBox, #FBpostBox, #cliproomBox, #learningBaseModule, #buttonsection {
+    #learningSourceBox, #activityBox, #FBpostBox, #cliproomBox, #learningBaseModule {
       content-visibility: auto;
       contain-intrinsic-size: 1px 620px;
     }
 </style>
   <link rel="stylesheet" href="index-fast-core.css?v=20261020-news-blur-v1">
+  <link rel="stylesheet" href="user-box.css?v=20260921-section-layout-fix-v1">
+  <link rel="stylesheet" href="readbook-box.css?v=20260919-readbook-1">
+  <link rel="stylesheet" href="button-section.css?v=20260904-buttonsection-preview-active-3">
   <style>
     #learningBaseModule.shopactivity-preview{padding:52px 0;background:linear-gradient(145deg,#f4f7fb,#fff 55%,#eff5ff)}
     #learningBaseModule .shopactivity-arrow{width:40px;height:40px;padding:0;border-radius:50%;background:#fff;color:#2563eb;font-size:28px}
@@ -381,7 +384,7 @@
     #learningBaseModule .shopactivity-dot.active{width:27px;background:#2563eb}
     @media(max-width:620px){#learningBaseModule.shopactivity-preview{padding:38px 0}#learningBaseModule .shopactivity-arrow{top:auto;bottom:0;width:36px;height:36px;padding:0}}
   </style>
-  <link rel="stylesheet" href="index-fast-profile.css?v=20260902-fast-1">
+  <link rel="stylesheet" href="index-fast-profile.css?v=20260921-admin-news-layout-v1">
   <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="stylesheet" href="edit-website.css?v=20260924-popup-fix-1">
   <script defer src="edit-website.js?v=20260924-popup-fix-1"></script>
@@ -392,13 +395,9 @@
   <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="theme-modern.css?v=20260902-buttons-2">
-  <link rel="stylesheet" href="book-featured.css?v=20260903-1">
-  <link rel="stylesheet" href="readbook-box.css?v=20260919-readbook-1">
-  <link rel="stylesheet" href="button-section.css?v=20260904-library-buttonsection-1">
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
-  <script>window.LP360_TEMPLATE_SITE="library";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:LIBRARY:mysiteAdminToken";</script>
+  <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
   <script src="template-switcher.js?v=20260925-template5-remove-learning-v1"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
   <script defer src="template-color.js?v=20260924-six-palettes-2"></script>
@@ -408,9 +407,8 @@
   <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
   <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
   <link rel="stylesheet" href="popup-admin.css?v=20261004-popup-admin-6">
-  <link rel="stylesheet" href="popup-user.css?v=20261004-popup-user-1">
 </head>
-<body class="website-data-loading theme-v2">
+<body class="website-data-loading">
   <div id="adminLoginModal" class="admin-login-modal" hidden>
     <form id="adminLoginForm" class="admin-login-card" autocomplete="on">
       <button id="adminLoginClose" class="admin-login-close" type="button" aria-label="ปิด">&times;</button>
@@ -457,7 +455,6 @@
         <span class="brand-icon" data-website-brand-icon></span>
         <span data-website-brand-name>.</span>
       </a>
-      <p id="announcementText" hidden></p>
       <div class="announcement-mobile-center">
       <div class="announcement-admin-actions" aria-label="การเข้าสู่ระบบผู้ดูแล">
         <button id="adminLoginButton" class="admin-access-button" type="button">
@@ -499,6 +496,7 @@
         </button>
         <div class="main-nav-dropdown-menu" role="menu">
           <a href="vision.html" role="menuitem">วิสัยทัศน์ อัตลักษณ์ พันธกิจ</a>
+          <a href="team.html" role="menuitem">บุคลากร</a>
           <a href="contact.html" role="menuitem">ติดต่อ/สอบถาม</a>
         </div>
       </div>
@@ -516,7 +514,7 @@
         </div>
       </div>
 
-      <a href="#learningSourceBox">แหล่งส่งเสริมการอ่านในชุมชน</a>
+      <a href="#learningSourceBox">แหล่งเรียนรู้</a>
 <div class="main-nav-dropdown">
         <button class="main-nav-dropdown-toggle" type="button" aria-expanded="false">
           สกร.ระดับตำบล <span aria-hidden="true">▾</span>
@@ -657,28 +655,19 @@
           <div id="newsDots" class="news-dots"></div>
         </div>
 
-        <!-- ข้อมูลใต้ข่าวสาร: 2 แถว -->
+        <!-- กล่องข้อมูลต่อใต้ข่าวสาร: อยู่ในแถวเดียวกัน -->
         <div class="news-info-row admin-news-info-row">
-          <!-- แถว 1: บุคลากรจากชีต boss แสดง 1 แถวและเลื่อนได้เมื่อรายการล้น -->
-          <aside id="bossBox" class="boss-box boss-carousel" aria-label="บุคลากร" aria-live="polite">
-            <div class="boss-box-toolbar">
-              <button class="admin-manage-data-button admin-only" type="button" data-admin-page="team">
-                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-                จัดการข้อมูล
-              </button>
+          <div class="admin-news-info-note admin-only"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>เข้าหน้าเพจแต่ละรายการเพื่อเพิ่มข้อมูล</div>
+          <aside id="bossBox" class="boss-box" hidden aria-live="polite">
+            <div class="boss-photo-wrap">
+              <img id="bossPhoto" class="boss-photo" src="" alt="รูปผู้บริหาร" loading="lazy" decoding="async" fetchpriority="low">
             </div>
-            <div class="boss-carousel-shell">
-              <button id="bossPrev" class="boss-carousel-arrow boss-carousel-prev" type="button" aria-label="บุคลากรก่อนหน้า" hidden>‹</button>
-              <div id="bossViewport" class="boss-carousel-viewport">
-                <div id="bossTrack" class="boss-carousel-track">
-                  <div class="boss-carousel-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดข้อมูลบุคลากร...</div>
-                </div>
-              </div>
-              <button id="bossNext" class="boss-carousel-arrow boss-carousel-next" type="button" aria-label="บุคลากรถัดไป" hidden>›</button>
+            <div class="boss-text">
+              <div id="bossName" class="boss-name"></div>
+              <div id="bossPosition" class="boss-position"></div>
             </div>
           </aside>
 
-          <!-- แถว 2: เมนูผลงานเรียงแนวนอน -->
           <section id="studentBox" class="student-box menu-shortcuts" aria-label="เมนูลัด">
             <div id="settingMenuGrid" class="setting-menu-grid" aria-live="polite">
               <div class="setting-menu-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดเมนู...</div>
@@ -691,53 +680,226 @@
   </div>
 </section>
 
-<!-- หนังสือที่น่าอ่าน: อยู่ Box ถัดลงมาจากข่าวสาร -->
-<section id="featured" class="featured-section recommended-books-section" data-admin-section="1">
+<!-- บริการนักศึกษา: อยู่หลัง news-info-row และก่อนรายการ User -->
+<section id="studentServicesBox" data-nav-label="บริการนักศึกษา" class="student-services-section" aria-labelledby="studentServicesTitle" data-admin-section="1">
   <div class="container">
-    <div class="section-heading">
-      <div>
-        <span class="section-kicker">หนังสือที่น่าอ่าน</span>
-        <h2>หนังสือที่น่าสนใจ</h2>
+    <div class="student-services-box">
+      <h2 id="studentServicesTitle">บริการนักศึกษา</h2>
+
+      <div class="student-services-grid">
+        <div class="student-services-account">
+          <div class="student-services-login-card" aria-label="เข้าสู่ระบบช่วยเหลือผู้เรียน">
+            <div class="student-services-login-visual">
+              <img
+                id="studentServicesLoginPhoto"
+                class="student-services-login-banner"
+                style="visibility:hidden"
+                loading="lazy"
+                decoding="async"
+                alt="ภาพระบบช่วยเหลือผู้เรียน">
+            </div>
+
+            <div class="student-services-login-body">
+              <div class="student-services-login-logo-wrap">
+                <img
+                  id="studentServicesLoginLogo"
+                  class="student-services-login-logo"
+                  alt="โลโก้หน่วยงาน">
+              </div>
+
+              <div class="student-services-login-brand">
+                <div id="studentServicesLoginTitle" class="student-services-login-title">ระบบช่วยเหลือผู้เรียน</div>
+                <div id="studentServicesLoginSubtitle" class="student-services-login-subtitle"></div>
+              </div>
+
+              <form id="studentServicesLoginForm" class="student-services-login">
+                <label for="studentServicesId">รหัสประจำตัวนักศึกษา</label>
+                <input
+                  id="studentServicesId"
+                  name="studentId"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="10"
+                  autocomplete="off"
+                  aria-label="รหัสประจำตัวนักศึกษา">
+                <button id="studentServicesLoginBtn" type="submit">LOGIN</button>
+              </form>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="student-service-top3-banner" role="group" aria-label="Top 3 Leading Scorers">
+          <div class="student-service-top3-title">TOP 3 LEADING SCORERS</div>
+          <div class="student-service-top3-subtitle">
+            3 อันดับผู้ทำคะแนนสอบและส่งใบงานสูงสุด ของ <span id="studentServiceTop3Organization">...</span>
+          </div>
+        </div>
+
+        <article class="student-service-card student-service-exam"
+                 data-ranking-type="quiz">
+          <div class="student-service-card-heading">
+            <strong>แบบทดสอบ</strong>
+            <span>แบบทดสอบยกระดับผลสัมฤทธิ์</span>
+          </div>
+          <div class="student-service-board">
+            <div class="student-service-tabs" role="tablist" aria-label="เลือกระดับชั้นของรายงานแบบทดสอบ">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-level="ประถม">ประถม</button>
+              <button type="button" role="tab" aria-selected="false" data-level="ม.ต้น">ม.ต้น</button>
+              <button type="button" role="tab" aria-selected="false" data-level="ม.ปลาย">ม.ปลาย</button>
+            </div>
+            <div class="student-service-ranking" aria-live="polite">
+              <span class="student-service-ranking-status">กำลังโหลดอันดับ...</span>
+            </div>
+            <a class="student-service-open" href="quiz.html" target="_blank" rel="noopener">เข้าสู่ระบบ</a>
+          </div>
+        </article>
+
+        <article class="student-service-card student-service-classroom"
+                 data-ranking-type="worksheet">
+          <div class="student-service-card-heading">
+            <strong>ห้องเรียน</strong>
+            <span>เรียนรู้เนื้อหาวิชาด้วยสื่อและใบงาน</span>
+          </div>
+          <div class="student-service-board">
+            <div class="student-service-tabs" role="tablist" aria-label="เลือกระดับชั้นของรายงานใบงาน">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-level="ประถม">ประถม</button>
+              <button type="button" role="tab" aria-selected="false" data-level="ม.ต้น">ม.ต้น</button>
+              <button type="button" role="tab" aria-selected="false" data-level="ม.ปลาย">ม.ปลาย</button>
+            </div>
+            <div class="student-service-ranking" aria-live="polite">
+              <span class="student-service-ranking-status">กำลังโหลดอันดับ...</span>
+            </div>
+            <a class="student-service-open" href="classroom.html" target="_blank" rel="noopener">เข้าสู่ระบบ</a>
+          </div>
+        </article>
       </div>
-      <button id="manageFeaturedBooksButton" class="editwebsite-btn book-manager-trigger admin-only" type="button"><i class="fa-solid fa-book-open" aria-hidden="true"></i> จัดการหนังสือน่าอ่าน</button>
-    </div>
-
-    <div class="book-showcase">
-      <button id="bookPrev" class="book-slider-arrow book-slider-prev" type="button" aria-label="หนังสือก่อนหน้า">‹</button>
-      <div id="bookSlides" class="book-slider-stage">
-        <div class="book-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดหนังสือ...</div>
-      </div>
-      <button id="bookNext" class="book-slider-arrow book-slider-next" type="button" aria-label="หนังสือถัดไป">›</button>
-      <div id="bookDots" class="book-slider-dots"></div>
-    </div>
-
-<!-- ปุ่มเปิด/ปิดหนังสือทั้งหมด -->
-<div class="book-toggle-wrap">
-<button id="toggleBookListBtn"
-        class="book-list-toggle"
-        type="button"
-        aria-expanded="false">
-
-    <span class="book-toggle-icon">
-        <i class="fa fa-eye-slash"></i>
-    </span>
-
-    <span class="book-toggle-text">
-        หนังสือทั้งหมด
-    </span>
-
-</button>
-</div>
-
-    <div id="allBooksPanel" class="all-books-panel" hidden>
-      <div id="allBooksGrid" class="all-books-grid"></div>
     </div>
   </div>
 </section>
 
 
 <!-- อ่านหนังสือสะสมเวลา: ดึงรายการหนังสือจาก Web App ที่ DATABSE_MAIN_ID > Sheet!D26 -->
-<section id="readBookTimeBox" data-online-service-label="อ่านหนังสือสะสมเวลา" class="readbook-section" aria-labelledby="readBookTimeTitle" data-admin-section="2">
+
+
+<!-- รายการ User: แสดงเป็นสไลด์ก่อนแหล่งเรียนรู้ -->
+<section id="userBox" class="user-box-section" aria-label="รายการผู้ใช้งาน" data-admin-section="2">
+  <div class="container">
+    <div class="user-box-heading">
+      <a class="user-box-heading-link" href="user_all.html">
+        <div>
+          <div class="user-box-kicker">★ ผู้ใช้งาน Learning Platform 360</div>
+          <h2>รายการ User</h2>
+        </div>
+        <span class="user-box-open-all">ดูรายการทั้งหมด</span>
+      </a>
+    </div>
+
+    <div id="userBoxSlider" class="user-box-slider">
+      <div id="userBoxTrack" class="user-box-track">
+        <div class="user-box-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดรายการ User...</div>
+      </div>
+      <button id="userBoxPrev" class="user-box-arrow user-box-prev" type="button" aria-label="รายการก่อนหน้า">‹</button>
+      <button id="userBoxNext" class="user-box-arrow user-box-next" type="button" aria-label="รายการถัดไป">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- แหล่งเรียนรู้ในพื้นที่: Box แยก ไม่กระทบระบบเดิม -->
+<section id="learningSourceBox" class="lsb-section" data-admin-section="3">
+  <div class="container">
+
+    <div class="section-heading learning-source-heading">
+      <div>
+        <div class="activity-box-kicker">
+          ★ แหล่งเรียนรู้ในพื้นที่
+        </div>
+
+        <h2>แหล่งเรียนรู้ผ่านแผนที่</h2>
+      </div>
+
+      <a class="editwebsite-btn learning-admin-button admin-only" href="addlearning.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>จัดการแหล่งเรียนรู้</a>
+
+      <a id="lsbOpenAll"
+         class="lsb-open-all"
+         href="learning.html" target="_blank">
+        ดูรายการทั้งหมด
+      </a>
+    </div>
+
+    <div class="lsb-rating-note">
+      รายการเรียงตามจำนวนคะแนนความพึงพอใจ
+      <span aria-hidden="true">★</span>
+    </div>
+
+    <div class="lsb-box">
+      <div id="lsbAreaGrid" class="lsb-area-grid">
+        <div class="lsb-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดแหล่งเรียนรู้...</div>
+      </div>
+
+      <div id="lsbShowAllWrap" class="lsb-show-all-wrap" hidden>
+        <button id="lsbShowAllBtn" class="lsb-show-all-btn" type="button">
+          แสดงแหล่งเรียนรู้ทั้งหมด
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ห้องเรียนออนไลน์: ใช้ระบบ Login เดียวกับ accountBtn -->
+
+<!-- Activity Box: ข้อมูลจากชีต activity -->
+<section id="activityBox" class="activity-box-section" data-admin-section="4">
+  <div class="activity-box-container">
+<div class="activity-box-heading activity-admin-heading">
+
+    <div>
+        <div class="activity-box-kicker">
+            ★ ข่าวกิจกรรม
+        </div>
+
+        <h2>จดหมายข่าว</h2>
+    </div>
+
+<button id="manageNewsletterButton" class="editwebsite-btn newsletter-manager-trigger admin-only" type="button"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>เพิ่มจดหมายข่าว</button>
+
+<a class="activity-box-more-btn"
+   href="activity.html">
+  ดูกิจกรรมทั้งหมด
+</a>
+
+</div>
+
+    <div id="activityBoxStatus" class="activity-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดกิจกรรม...</div>
+
+    <div id="activityBoxGrid" class="activity-box-grid"></div>
+  </div>
+</section>
+
+<!-- FBpostBox: โพสต์ Facebook จากชีต facebook ของทุก Spreadsheet ตำบล -->
+<section id="FBpostBox" class="fbpost-box-section" aria-labelledby="fbpostBoxTitle" data-admin-section="5">
+  <div class="fbpost-box-container">
+    <div class="fbpost-box-heading fbpost-admin-heading">
+      <div>
+        <div class="activity-box-kicker">★ FACEBOOK</div>
+        <h2 id="fbpostBoxTitle">โพสต์จากพื้นที่</h2>
+      </div>
+
+      <button id="manageFacebookButton" class="editwebsite-btn facebook-manager-trigger admin-only" type="button"><i class="fa-brands fa-facebook" aria-hidden="true"></i>เพิ่มโพสต์ Facebook</button>
+
+      <a class="fbpost-box-more-btn" href="fbpost.html">
+        ดูโพสต์ทั้งหมด
+      </a>
+    </div>
+
+    <div id="fbpostBoxStatus" class="fbpost-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดโพสต์ Facebook...</div>
+
+    <div id="fbpostBoxGrid" class="fbpost-box-grid"></div>
+  </div>
+</section>
+
+<section id="readBookTimeBox" data-online-service-label="อ่านหนังสือสะสมเวลา" class="readbook-section" aria-labelledby="readBookTimeTitle" data-admin-section="6">
   <div class="container">
     <div class="readbook-admin-actions admin-only" aria-label="จัดการหนังสือสะสมเวลา">
       <a class="editwebsite-btn learning-admin-button admin-only" href="addreadbook.html" target="_blank" rel="noopener noreferrer">
@@ -768,106 +930,7 @@
   </div>
 </section>
 
-<!-- แหล่งส่งเสริมการอ่านในชุมชน: Box แยก ไม่กระทบระบบเดิม -->
-<section id="learningSourceBox" class="lsb-section" data-admin-section="3">
-  <div class="container">
-
-    <div class="section-heading learning-source-heading">
-      <div>
-        <div class="activity-box-kicker">
-          ★ แหล่งส่งเสริมการอ่านในชุมชน
-        </div>
-
-        <h2>แผนที่แหล่งส่งเสริมการอ่านในชุมชน</h2>
-      </div>
-
-      <a class="editwebsite-btn learning-admin-button admin-only" href="addlearning.html"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>จัดการแหล่งส่งเสริมการอ่านในชุมชน</a>
-
-      <a id="lsbOpenAll"
-         class="lsb-open-all"
-         href="learning.html" target="_blank">
-        ดูรายการทั้งหมด
-      </a>
-    </div>
-
-    <div class="lsb-rating-note">
-      วางเมาส์ที่หมุดเพื่อดูข้อมูลแหล่งส่งเสริมการอ่านในชุมชน และเลื่อนดูภาพรายการด้านล่าง
-      <span aria-hidden="true">★</span>
-    </div>
-
-    <div class="lsb-box">
-      <div id="lsbAreaGrid" class="lsb-area-grid">
-        <div class="lsb-loading section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดแหล่งส่งเสริมการอ่านในชุมชน...</div>
-      </div>
-
-      <div id="lsbShowAllWrap" class="lsb-show-all-wrap" hidden>
-        <button id="lsbShowAllBtn" class="lsb-show-all-btn" type="button">
-          แสดงแหล่งส่งเสริมการอ่านในชุมชนทั้งหมด
-        </button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ห้องเรียนออนไลน์: ใช้ระบบ Login เดียวกับ accountBtn -->
-
-<!-- Best Practice Box: ข้อมูลจากชีต best_practice -->
-<section id="bestPracticeBox" class="best-practice-box-section" data-admin-section="4">
-  <div class="best-practice-box-container">
-    <div class="best-practice-box-heading">
-      <div>
-        <div class="activity-box-kicker">★ BEST PRACTICE</div>
-        <h2>แนวปฏิบัติที่เป็นเลิศ</h2>
-      </div>
-
-      <div class="best-practice-box-heading-actions">
-        <a class="best-practice-box-admin-btn admin-only" href="best_practice.html">
-          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-          จัดการ Best Practice
-        </a>
-
-        <a class="best-practice-box-more-btn" href="best_practice.html">
-          ดู Best Practice ทั้งหมด
-        </a>
-      </div>
-    </div>
-
-    <div id="bestPracticeBoxStatus" class="best-practice-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลด Best Practice...</div>
-
-    <div id="bestPracticeBoxSlider" class="best-practice-box-slider" hidden>
-      <button id="bestPracticeBoxPrev" class="best-practice-box-arrow best-practice-box-prev" type="button" aria-label="Best Practice ก่อนหน้า">‹</button>
-      <div id="bestPracticeBoxViewport" class="best-practice-box-viewport">
-        <div id="bestPracticeBoxTrack" class="best-practice-box-track"></div>
-      </div>
-      <button id="bestPracticeBoxNext" class="best-practice-box-arrow best-practice-box-next" type="button" aria-label="Best Practice ถัดไป">›</button>
-    </div>
-  </div>
-</section>
-
-<!-- FBpostBox: โพสต์ Facebook จากชีต facebook ของทุก Spreadsheet ตำบล -->
-<section id="FBpostBox" class="fbpost-box-section" aria-labelledby="fbpostBoxTitle" data-admin-section="5">
-  <div class="fbpost-box-container">
-    <div class="fbpost-box-heading fbpost-admin-heading">
-      <div>
-        <div class="activity-box-kicker">★ FACEBOOK</div>
-        <h2 id="fbpostBoxTitle">โพสต์จากพื้นที่</h2>
-      </div>
-
-      <button id="manageFacebookButton" class="editwebsite-btn facebook-manager-trigger admin-only" type="button"><i class="fa-brands fa-facebook" aria-hidden="true"></i>เพิ่มโพสต์ Facebook</button>
-
-      <a class="fbpost-box-more-btn" href="fbpost.html">
-        ดูโพสต์ทั้งหมด
-      </a>
-    </div>
-
-    <div id="fbpostBoxStatus" class="fbpost-box-status section-loading-with-spinner"><span class="section-loading-spinner" aria-hidden="true"></span>กำลังโหลดโพสต์ Facebook...</div>
-
-    <div id="fbpostBoxGrid" class="fbpost-box-grid"></div>
-  </div>
-</section>
-
-<section id="cliproomBox" data-online-service-label="หลักสูตรออนไลน์" class="cliproom-section" aria-labelledby="cliproomTitle" data-admin-section="6">
+<section id="cliproomBox" data-online-service-label="หลักสูตรออนไลน์" class="cliproom-section" aria-labelledby="cliproomTitle" data-admin-section="7">
   <div class="container">
     <div class="cliproom-admin-actions admin-only" aria-label="จัดการหลักสูตรอบรมออนไลน์">
       <a class="cliproom-admin-course-button" href="admincliproom.html" target="_blank" rel="noopener noreferrer">
@@ -901,7 +964,7 @@
   </div>
 </section>
 
-<section id="learningBaseModule" data-online-service-label="ช้อปกิจกรรม" class="shopactivity-preview" aria-labelledby="shopActivityTitle" data-admin-section="7">
+<section id="learningBaseModule" data-online-service-label="ช้อปกิจกรรม" class="shopactivity-preview" aria-labelledby="shopActivityTitle" data-admin-section="8">
   <div class="container">
     <div class="shopactivity-admin-actions admin-only" aria-label="จัดการกิจกรรม">
       <a class="shopactivity-admin-edit-button" href="addactivity.html" target="_blank" rel="noopener noreferrer">
@@ -956,14 +1019,6 @@
 
   </main>
 
-  <!-- Popup รายละเอียดหนังสือ -->
-  <div id="bookDetailModal" class="book-detail-modal" aria-hidden="true">
-    <div class="book-detail-box" role="dialog" aria-modal="true" aria-labelledby="bookDetailTitle">
-      <button id="bookDetailClose" class="book-detail-close" type="button" aria-label="ปิด">×</button>
-      <div id="bookDetailContent"></div>
-    </div>
-  </div>
-
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <div>
@@ -987,23 +1042,9 @@
     <div class="copyright">© 2026 Mintana. All rights reserved.</div>
   </footer>
 
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  
-  
-  
+<script defer src="button-section.js?v=20260922-ui-cleanup-1"></script>
+<script defer src="index-fast.js?v=20261211-khlongluang-district-1"></script>
+  <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
 
 <!-- Student Modal -->
 <div id="studentModal" class="learning-modal">
@@ -1285,9 +1326,6 @@
 </div>
 
   
-  
-
-  
 
 <!-- เมนูด้านล่างสำหรับสมาร์ทโฟนและแท็บเล็ต: สร้างจากเมนูหลักด้านบนอัตโนมัติ -->
 <nav id="mobileBottomNav"
@@ -1320,11 +1358,6 @@
       </div>
     </div>
   </div>
-
-  <script defer src="button-section.js?v=20260922-ui-cleanup-1"></script>
-  <script defer src="book-featured.js?v=20260904-book-admin-1"></script>
-  <script defer src="index-fast.js?v=20261020-news-blur-v1"></script>
-  <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 
   <div id="templateColorDialog" hidden role="presentation">
@@ -1388,6 +1421,5 @@
 
   <script defer src="mobile-hero-fit.js?v=20261003-mobile-fit-1"></script>
   <script defer src="popup-admin.js?v=popup-admin-7"></script>
-  <script defer src="popup-user.js?v=popup-user-1"></script>
 </body>
 </html>
