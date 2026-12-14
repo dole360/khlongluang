@@ -11,7 +11,7 @@
   // - deduplicate requests
   // - limit parallel Apps Script reads to avoid cold-start congestion
   // - retry transient read failures until the connection succeeds
-  const HOMEFAST_CACHE_KEY = 'homefast-v16:' + encodeURIComponent(API_URL);
+  const HOMEFAST_CACHE_KEY = 'homefast-v17:' + encodeURIComponent(API_URL);
   const HOMEFAST_TTL = 5 * 60 * 1000;
   const HOMEFAST_STALE_TTL = 24 * 60 * 60 * 1000;
   const NETWORK_TIMEOUT = 45 * 1000;
@@ -69,7 +69,7 @@
 
     if (root.images) {
       root.images.brandIcon = fastImageUrl(root.images.brandIcon, 320);
-      root.images.heroImage = fastImageUrl(root.images.heroImage, 1800);
+      root.images.heroImage = fastImageUrl(root.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
       if (Array.isArray(root.images.settingMenus)) {
         root.images.settingMenus.forEach(item => { if (item) item.icon = fastImageUrl(item.icon, 320); });
       }
@@ -345,16 +345,11 @@
       const runOnce = () => {
         if (started) return;
         started = true;
-        Promise.resolve().then(callback).catch(error => console.warn('lazy section:', error));
+        Promise.race([getHomeFast().catch(()=>null),sleep(3000)])
+          .then(callback).catch(error => console.warn('lazy section:', error));
       };
 
       if (!('IntersectionObserver' in window)) {
-        runOnce();
-        return;
-      }
-
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 700) {
         runOnce();
         return;
       }
@@ -379,12 +374,13 @@
     [window.sessionStorage, window.localStorage].forEach(storage => {
       try {
         Object.keys(storage).forEach(key => {
-          if (!key.startsWith('LP360:DISTRICT:SITE_FAST:')) return;
+          if (!key.startsWith(window.LP360_STORAGE_KEY ? window.LP360_STORAGE_KEY('LP360:DISTRICT:SITE_FAST:') : 'LP360:DISTRICT:SITE_FAST:')) return;
           if (!prefix || key.includes(prefix)) storage.removeItem(key);
         });
       } catch (_) {}
     });
     homeFastPromise = null;
+    if(!prefix || prefix.includes('homefast')) window.__SITE_HOMEFAST_PREFETCH = null;
   }
 
   window.SiteFast = {
@@ -596,7 +592,7 @@ if (heroOverlayUrl) {
 
   if (overlay) {
     const heroFastUrl = window.SiteFast?.imageUrl
-      ? window.SiteFast.imageUrl(heroOverlayUrl, 1800)
+      ? window.SiteFast.imageUrl(heroOverlayUrl, window.innerWidth<=768 ? 960 : 1800)
       : heroOverlayUrl;
     const heroImage = new Image();
     heroImage.fetchPriority = 'high';
@@ -4294,7 +4290,9 @@ if (!fullname || !phone) {
     if (!grid) return;
     grid.innerHTML='กำลังโหลด...';
     try {
-      activities = await callApi('getActivities', {}, 'GET') || [];
+      activities = window.SiteFast
+        ? (await window.SiteFast.fetchMode('learning',{action:'getActivities'},{key:'learning-activities-v1',ttl:120000})).data || []
+        : await callApi('getActivities', {}, 'GET') || [];
       renderActivities(getFilteredActivitiesByTarget());
     } catch(err) { grid.innerHTML=`<div class="learning-list-item">โหลดกิจกรรมไม่สำเร็จ: ${escapeHtml(err.message)}</div>`; }
   }
@@ -4314,7 +4312,7 @@ function renderActivities(list) {
         <img
           src="${escapeHtml(a.image1 || 'https://placehold.co/600x400?text=Activity')}"
           alt="${escapeHtml(a.title || 'กิจกรรม')}"
-          class="learning-card-image"
+          class="learning-card-image" loading="lazy" decoding="async"
           role="button"
           tabindex="0"
           title="คลิกเพื่อดูรายละเอียด"
@@ -4814,7 +4812,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.error('updateTop error:', error);
   }
 
-  loadActivities();
+  if(window.SiteFast && $('activityGrid')) window.SiteFast.whenNear('learningBaseModule',loadActivities);
+  else loadActivities();
 });
 })();
 

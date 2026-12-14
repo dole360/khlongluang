@@ -237,8 +237,11 @@
       return true;
     }
     if(adoptCritical(window.LP360_UI_CRITICAL_DATA)) return;
+    var bootCached=readCache(activeTemplate);
+    if(bootCached){committed=normalizeConfig(bootCached);applyConfig(committed);}
     if(window.LP360_UI_CRITICAL_PROMISE && typeof window.LP360_UI_CRITICAL_PROMISE.then==='function'){
       window.LP360_UI_CRITICAL_PROMISE.then(function(data){
+        if(panelOpen || savingHero || !data || data.source==='preview') return;
         activeTemplate=templateName();
         adoptCritical(data);
       }).catch(function(e){console.warn('hero critical setting:',e);});
@@ -341,6 +344,7 @@
     if(panelOpen && (savingHero || unsavedHero)) return;
     if(panelOpen){ var p=document.getElementById('heroContentEditorPanel'); if(p)p.hidden=true; panelOpen=false; document.body.classList.remove('hero-content-editing'); pending=null; }
     var cached=readCache(next); committed=cached?normalizeConfig(cached):{configured:false,template:next}; applyConfig(committed);
+    if(e.detail && e.detail.source==='critical') return; // initial promise already carries hero settings
     setTimeout(function(){fetchSetting(next).catch(function(err){console.warn('hero content setting:',err);});},40);
   });
 

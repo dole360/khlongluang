@@ -15,27 +15,13 @@
   var lastCssReady = Promise.resolve();
   var bootStyleId = 'lp360UiCriticalBootStyle';
 
-  function startCriticalBoot(){
-    try {
-      document.documentElement.classList.add('lp360-ui-critical-booting');
-      if(!document.getElementById(bootStyleId)){
-        var st=document.createElement('style');
-        st.id=bootStyleId;
-        st.textContent='html.lp360-ui-critical-booting body{visibility:hidden!important}';
-        (document.head||document.documentElement).appendChild(st);
-      }
-    } catch (_) {}
-  }
+  // Progressive paint: never hide the entire page while waiting for Apps Script.
   function revealCriticalBoot(){
-    var run=function(){
-      try { document.documentElement.classList.remove('lp360-ui-critical-booting'); } catch (_) {}
-      var st=document.getElementById(bootStyleId);
-      if(st) st.remove();
-    };
-    if('requestAnimationFrame' in window) requestAnimationFrame(function(){requestAnimationFrame(run);});
-    else setTimeout(run,0);
+    document.documentElement.classList.remove('lp360-ui-critical-booting');
+    var st=document.getElementById(bootStyleId);
+    if(st) st.remove();
   }
-  startCriticalBoot();
+  revealCriticalBoot();
 
   function normalize(value){
     var m = String(value == null ? '' : value).match(/(\d+)/);
@@ -187,7 +173,7 @@
     }
     if(options.cache===true) writeCache(n);
     refreshChoices();
-    window.dispatchEvent(new CustomEvent('lp360:templatechange',{detail:{template:'Template'+n,number:n,preview:options.preview===true}}));
+    window.dispatchEvent(new CustomEvent('lp360:templatechange',{detail:{template:'Template'+n,number:n,preview:options.preview===true,source:options.source||''}}));
     return n;
   }
   function showUnsavedWarning(){
@@ -295,21 +281,32 @@
     }
     try{
       var sep=api.indexOf('?')===-1?'?':'&';
-      var criticalUrl=api+sep+'mode=uicritical&_ts='+Date.now();
-      var response=await Promise.race([
-        fetch(criticalUrl,{cache:'no-store'}),
-        new Promise(function(_,reject){setTimeout(function(){reject(new Error('UI setting timeout'));},3500);})
-      ]);
-      if(!response.ok) throw new Error('HTTP '+response.status);
-      var result=await response.json();
+      var criticalUrl=api+sep+'mode=uicritical';
+      var controller=typeof AbortController!=='undefined'?new AbortController():null;
+      var timer;
+      var result;
+      try {
+        result=await Promise.race([
+          fetch(criticalUrl,{credentials:'omit',cache:'default',signal:controller?controller.signal:undefined}).then(function(response){
+            if(!response.ok) throw new Error('HTTP '+response.status);
+            return response.json();
+          }),
+          new Promise(function(_,reject){timer=setTimeout(function(){
+            if(controller)controller.abort();
+            reject(new Error('UI setting timeout'));
+          },15000);})
+        ]);
+      } finally {clearTimeout(timer);}
       if(!result || result.success===false) throw new Error(result&&result.message||'โหลด UI setting ไม่สำเร็จ');
       var data=result.data||result;
       var n=normalize(data.template || (data.templateSetting&&data.templateSetting.template) || 'Template1');
       var hero=data.hero || data.heroContent || null;
+      // The server response must not overwrite an unsaved admin preview.
+      if(isSwitcherOpen() || savingTemplate) return {template:'Template'+current,source:'preview'};
       committed=n; pending=n; writeCache(n); markChecked();
-      applyTemplate(n,{cache:false});
       writeHeroCache(n,hero);
-      window.LP360_UI_CRITICAL_DATA={template:'Template'+n,hero:hero||{configured:false,template:'Template'+n},source:'server'};
+      window.LP360_UI_CRITICAL_DATA={template:'Template'+n,hero:hero||{configured:false,template:'Template'+n},color:data.color,source:'server'};
+      if(current!==n) applyTemplate(n,{cache:false,source:'critical'});
       await lastCssReady;
       await applyCriticalHero(window.LP360_UI_CRITICAL_DATA.hero,n);
       revealCriticalBoot();

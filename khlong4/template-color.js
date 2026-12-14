@@ -27,16 +27,24 @@
     body.dataset.lpColorTheme=String(n);
     grid?.querySelectorAll('button').forEach(function(choice){var chosen=Number(choice.dataset.palette)===n;choice.classList.toggle('is-selected',chosen);choice.setAttribute('aria-pressed',String(chosen));});
   }
-  async function load(t){
+  async function load(t,useCritical){
     var sequence=++request;
     var colorStyle=document.getElementById('templateColorStyle');if(colorStyle)document.head.appendChild(colorStyle);
     apply(remembered(t));
     if(!api)return;
     try{
-      var url=new URL(api);url.searchParams.set('mode','templatecolorsetting');url.searchParams.set('template',t);url.searchParams.set('_ts',Date.now());
-      var response=await fetch(url.toString(),{cache:'no-store'});
-      if(!response.ok)throw new Error('HTTP '+response.status);
-      var result=await response.json();if(!result||result.success===false)throw new Error(result?.message||'โหลดธีมสีไม่สำเร็จ');
+      var critical=useCritical && window.LP360_UI_CRITICAL_PROMISE ? await window.LP360_UI_CRITICAL_PROMISE : null;
+      if(sequence!==request||template()!==t)return;
+      var result;
+      if(critical && critical.template===t && critical.color){
+        result={success:true,data:critical.color};
+      }else{
+        // backward compatible with previous Apps Script deployment
+        var url=new URL(api);url.searchParams.set('mode','templatecolorsetting');url.searchParams.set('template',t);
+        var response=await fetch(url.toString(),{cache:'default',credentials:'omit'});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        result=await response.json();if(!result||result.success===false)throw new Error(result?.message||'โหลดธีมสีไม่สำเร็จ');
+      }
       if(sequence!==request||template()!==t)return;
       var value=Number(result.data?.palette)||1;saved[t]=value;
       try{localStorage.setItem(cacheKey(t),String(value));}catch(_){}
@@ -74,9 +82,9 @@
     window.addEventListener('lp360:templatechange',function(e){
       if(!modal.hidden)close(true);
       var next=e.detail?.template||template();if(!/^Template[1-9]$/.test(next))return;
-      load(next);
+      load(next,e.detail?.source==='critical');
     });
-    load(template());
+    load(template(),true);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

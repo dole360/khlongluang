@@ -37,6 +37,11 @@ function normalizeItem(item,index){
   };
 }
 async function publicLoad(){
+  if(window.SiteFast){
+    const result=await window.SiteFast.fetchMode('buttonsection',{}, {key:'buttonsection-public-v1',ttl:120000});
+    if(result.success===false)throw new Error(result.message||'โหลดรายการปุ่มไม่สำเร็จ');
+    return result.data||{style:'icon-text',items:[]};
+  }
   const r=await fetch(`${API}?mode=buttonsection&_t=${Date.now()}`,{cache:'no-store'});
   const j=await r.json();
   if(!r.ok||j.success===false)throw new Error(j.message||'โหลดรายการปุ่มไม่สำเร็จ');
@@ -272,10 +277,10 @@ async function openManager(){
       willClose:cleanupPreviewObjectUrls,
       preConfirm:async()=>{try{Swal.showLoading();return await collectAndSave()}catch(err){Swal.hideLoading();Swal.showValidationMessage(err.message);return false}}
     });
-    if(result.isConfirmed){render(result.value||await publicLoad());document.dispatchEvent(new CustomEvent('buttonsection-updated'));Swal.fire({icon:'success',title:'บันทึกปุ่มเรียบร้อยแล้ว',timer:1200,showConfirmButton:false})}
+    if(result.isConfirmed){window.SiteFast?.clear('buttonsection-public-v1');render(result.value||await publicLoad());document.dispatchEvent(new CustomEvent('buttonsection-updated'));Swal.fire({icon:'success',title:'บันทึกปุ่มเรียบร้อยแล้ว',timer:1200,showConfirmButton:false})}
   }catch(err){Swal.fire('ผิดพลาด',err.message,'error')}
 }
 $('manageButtonSectionButton')?.addEventListener('click',openManager);
-document.addEventListener('DOMContentLoaded',refresh,{once:true});
-if(document.readyState!=='loading')refresh();
+function startPublicButtons(){if(window.SiteFast)Promise.race([window.SiteFast.getHomeFast().catch(()=>null),new Promise(r=>setTimeout(r,3000))]).then(refresh);else refresh();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startPublicButtons,{once:true});else startPublicButtons();
 })();

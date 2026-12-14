@@ -58,6 +58,9 @@ function sitePath(key) { return key==='district' ? path.join(root,'index.html') 
 function userPath(key) { return path.join(root,'user',`${key}.html`); }
 function updateHtml(html, title, description, icon) {
   const safeTitle=htmlText(title), safeDesc=attr(description), safeIcon=attr(icon);
+  // Keep the first-paint placeholder current when the central title changes.
+  html=html.replace(/(<span data-website-brand-name>)[^<]*(<\/span>)/g, (_,open,close)=>open+safeTitle+close);
+  html=html.replace(/(<h1 id="heroTitleText">)[^<]*(<\/h1>)/g, (_,open,close)=>open+safeTitle+close);
   const titleTag=`<title data-lp360-config-seo="title">${safeTitle}</title>`;
   const descTag=`<meta name="description" content="${safeDesc}" data-lp360-config-seo="description" />`;
   if (/<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i.test(html)) html=html.replace(/<title(?:\s[^>]*)?>[\s\S]*?<\/title>/i,titleTag);

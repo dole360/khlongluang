@@ -2,6 +2,15 @@
 
 <html lang="th">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="dns-prefetch" href="//lh3.googleusercontent.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
   <script src="../sites-config.js?v=20261129-homefast-2"></script>
   <script src="../site-bootstrap.js?v=20260930-isolation-2"></script>
 
@@ -17,25 +26,17 @@
   <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <link rel="apple-touch-icon-precomposed" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <title data-lp360-config-seo="title">ศูนย์การเรียนรู้ระดับตำบลคลองสอง</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://script.google.com" crossorigin>
-  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-  <link rel="dns-prefetch" href="//lh3.googleusercontent.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <script>
-    // FIRST-LOAD FAST 2026-09-17
-    // 1) homecritical เริ่มพร้อม <head> เพื่อให้ Hero เริ่มดาวน์โหลดก่อน homefast ชุดใหญ่
+    // FIRST-LOAD FAST 2026-12-14
+    // 1) homefast เริ่มพร้อม <head> และใช้คำขอเดียวสำหรับ Hero
     // 2) preload Hero ล่าสุดจาก cache ทันทีในครั้งถัดไป
     // 3) homefast เดิมยังทำงานต่อครบทุก section
     (function () {
-      var NS = "LP360:TAMBOL:BANG_RAK:";
+      var NS = window.APP_CONFIG.CACHE_PREFIX;
       var API = window.APP_CONFIG.API_URL;
       if (!API) return;
       var endpointKey = encodeURIComponent(API);
-      var cacheKey = NS + 'SITE_FAST:homefast-v16:' + endpointKey;
+      var cacheKey = NS + 'SITE_FAST:homefast-v17:' + encodeURIComponent(API);
       var maxAge = 24 * 60 * 60 * 1000;
       var admin = false;
       try { admin = Boolean(sessionStorage.getItem(NS + 'mysiteAdminToken')); } catch (_) {}
@@ -259,7 +260,7 @@
       function showHero(payload) {
         if (!payload || payload.success === false) return;
         var data = payload.data || payload;
-        var hero = optimizedImage(data.images && data.images.heroImage, 1800);
+        var hero = optimizedImage(data.images && data.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
         if (hero) {
           preloadImage(hero);
           startHero(hero);
@@ -297,7 +298,7 @@
       });
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
   #websiteHeroOverlay {
     opacity: 1;
@@ -394,12 +395,12 @@
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
   <script>window.LP360_TEMPLATE_SITE="tambon";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:TAMBOL:BANG_RAK:mysiteAdminToken";</script>
-  <script src="template-switcher.js?v=20260925-template5-remove-learning-v1"></script>
+  <script src="template-switcher.js?v=20261214-fast-v2"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
-  <script defer src="template-color.js?v=20260924-six-palettes-2"></script>
+  <script defer src="template-color.js?v=20261214-fast-v2"></script>
   <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
-  <script defer src="hero-content-editor.js?v=20260924-tight-autosize-1"></script>
-  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <script defer src="hero-content-editor.js?v=20261214-fast-v2"></script>
+  <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
   <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
   <link rel="stylesheet" href="popup-admin.css?v=20261004-popup-admin-6">
@@ -450,7 +451,7 @@
     <div class="container announcement-inner">
       <a class="brand brand-light" href="#home" aria-label="Book Store home">
         <span class="brand-icon" data-website-brand-icon></span>
-        <span data-website-brand-name>.</span>
+        <span data-website-brand-name>ศูนย์การเรียนรู้ระดับตำบลคลองสอง</span>
       </a>
       <p id="announcementText" hidden></p>
       <div class="announcement-mobile-center">
@@ -484,7 +485,7 @@
 
     <a class="brand" href="#home" aria-label="หน้าหลัก">
       <span class="brand-icon" data-website-brand-icon></span>
-      <span data-website-brand-name></span>
+      <span data-website-brand-name>ศูนย์การเรียนรู้ระดับตำบลคลองสอง</span>
     </a>
 
     <nav class="main-nav" aria-label="เมนูหลัก">
@@ -576,7 +577,7 @@
       </div>
       <div class="container hero-content">
         <div id="heroKickerText" class="eyebrow" hidden></div>
-        <h1 id="heroTitleText" hidden></h1>
+        <h1 id="heroTitleText">ศูนย์การเรียนรู้ระดับตำบลคลองสอง</h1>
         <p id="heroDescriptionText" hidden></p>
 
       </div>
@@ -1005,7 +1006,7 @@
   <footer id="contact" class="footer">
     <div class="container footer-inner">
       <div>
-        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>.</span></a>
+        <a class="brand brand-light" href="#home"><span class="brand-icon" data-website-brand-icon>B</span><span data-website-brand-name>ศูนย์การเรียนรู้ระดับตำบลคลองสอง</span></a>
         <p id="footerOrganization" class="footer-organization" hidden></p>
         <p id="footerDescription" hidden></p>
       </div>
@@ -1359,8 +1360,8 @@
     </div>
   </div>
 
-  <script defer src="button-section.js?v=20260922-ui-cleanup-1"></script>
-  <script defer src="index-fast.js?v=20261129-hangchat-perf-1"></script>
+  <script defer src="button-section.js?v=20261214-fast-v2"></script>
+  <script defer src="index-fast.js?v=20261214-fast-v2"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 

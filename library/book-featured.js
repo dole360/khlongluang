@@ -205,7 +205,7 @@
     if (initialized) return;
     initialized = true;
     bindBookControls();
-    loadBooks();
+    if(window.SiteFast)window.SiteFast.whenNear("featured",loadBooks,"400px 0px");else loadBooks();
   }
 
   document.addEventListener('book-admin-updated', loadBooks);
