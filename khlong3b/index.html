@@ -26,6 +26,20 @@
   <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <link rel="apple-touch-icon-precomposed" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <title data-lp360-config-seo="title">ศรช.คลองสาม</title>
+  <script type="application/json" id="lp360-public-home">null</script>
+  <script>
+    // FAST V3 public snapshot: never write it to storage or feed it to homefast.
+    (function(){
+      try {
+        var c=window.APP_CONFIG, s=JSON.parse(document.getElementById('lp360-public-home').textContent);
+        if (!c||!s||s.version!==3||s.api!==c.API_URL||s.siteKey!==c.SITE_KEY||!s.data) return;
+        var age=Date.now()-s.generatedAt;
+        if (!Number.isFinite(age)||age < -300000||age > 6*60*60*1000) return;
+        if(sessionStorage.getItem(c.CACHE_PREFIX+'mysiteAdminToken'))return;
+        window.LP360_PUBLIC_HOME=s.data;
+      }catch(_){}
+    })();
+  </script>
   <script>
     // FIRST-LOAD FAST 2026-12-14
     // 1) homefast เริ่มพร้อม <head> และใช้คำขอเดียวสำหรับ Hero
@@ -277,10 +291,7 @@
       }
 
       var cached = !admin && (readUsable(window.sessionStorage) || readUsable(window.localStorage));
-      if (cached) {
-        showHero(cached);
-        return;
-      }
+      if (window.LP360_PUBLIC_HOME) { showHero(window.LP360_PUBLIC_HOME); } else if(cached){showHero(cached);return;}
 
       var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
@@ -395,9 +406,9 @@
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
   <script>window.LP360_TEMPLATE_SITE="tambon";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:TAMBOL:BANG_RAK:mysiteAdminToken";</script>
-  <script src="template-switcher.js?v=20261214-fast-v2"></script>
+  <script src="template-switcher.js?v=20261214-fast-v3"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
-  <script defer src="template-color.js?v=20261214-fast-v2"></script>
+  <script defer src="template-color.js?v=20261214-fast-v3"></script>
   <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
   <script defer src="hero-content-editor.js?v=20261214-fast-v2"></script>
   <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
@@ -1361,7 +1372,7 @@
   </div>
 
   <script defer src="button-section.js?v=20261214-fast-v2"></script>
-  <script defer src="index-fast.js?v=20261214-fast-v2"></script>
+  <script defer src="index-fast.js?v=20261214-fast-v3"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 

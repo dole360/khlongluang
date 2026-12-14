@@ -244,13 +244,13 @@
     if (homeFastPromise) return homeFastPromise;
 
     const fresh = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_TTL);
-    if (fresh) {
+    if (fresh && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(fresh.data));
       return homeFastPromise;
     }
 
     const stale = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
-    if (stale) {
+    if (stale && !window.LP360_PUBLIC_HOME) {
       homeFastPromise = Promise.resolve(optimizeHomeFastPayload(stale.data));
       refreshHomeFastInBackground();
       return homeFastPromise;

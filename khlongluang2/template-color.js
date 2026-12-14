@@ -30,7 +30,8 @@
   async function load(t,useCritical){
     var sequence=++request;
     var colorStyle=document.getElementById('templateColorStyle');if(colorStyle)document.head.appendChild(colorStyle);
-    apply(remembered(t));
+    var staticUi=window.LP360_PUBLIC_HOME?.ui;
+    apply(staticUi?.template===t && staticUi.color?.palette ? staticUi.color.palette : remembered(t));
     if(!api)return;
     try{
       var critical=useCritical && window.LP360_UI_CRITICAL_PROMISE ? await window.LP360_UI_CRITICAL_PROMISE : null;

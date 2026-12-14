@@ -267,6 +267,7 @@
   }
 
   async function loadBossPopup() {
+    if (window.LP360_PUBLIC_HOME?.boss && !document.getElementById('bossTrack')) renderLegacyBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
       let result;
       if (window.SiteFast) {

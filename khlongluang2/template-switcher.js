@@ -274,7 +274,7 @@
   }
   async function fetchCriticalUi(){
     var fallbackTemplate=committed;
-    var fallbackHero=readHeroCache(fallbackTemplate);
+    var fallbackHero=window.LP360_PUBLIC_HOME?.ui?.hero || readHeroCache(fallbackTemplate);
     if(!api){
       await lastCssReady; await applyCriticalHero(fallbackHero,fallbackTemplate); revealCriticalBoot();
       return {template:'Template'+fallbackTemplate,hero:fallbackHero,source:'cache'};
@@ -355,10 +355,11 @@
     return normalize((result.data && result.data.template) || 'Template'+n);
   }
 
-  committed=readCache();
+  committed=window.LP360_PUBLIC_HOME?.ui?.template ? normalize(window.LP360_PUBLIC_HOME.ui.template) : readCache();
   pending=committed;
   current=committed;
   applyTemplate(committed,{cache:false});
+  if(window.LP360_PUBLIC_HOME?.ui?.hero) applyCriticalHero(window.LP360_PUBLIC_HOME.ui.hero,committed);
   window.LP360_UI_CRITICAL_PROMISE=fetchCriticalUi();
 
   function setupAdminUi(){
