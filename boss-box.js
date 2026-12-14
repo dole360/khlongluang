@@ -121,6 +121,7 @@
   }
 
   async function loadBoss() {
+    if (window.LP360_PUBLIC_HOME?.boss) renderBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
       let result;
 
@@ -138,7 +139,7 @@
       renderBossPopup(boss);
     } catch (error) {
       console.error('โหลดข้อมูลผู้บริหารไม่สำเร็จ:', error);
-      hideBossBox();
+      if (!window.LP360_PUBLIC_HOME?.boss) hideBossBox();
     }
   }
 
