@@ -1,46 +1,31 @@
-/* LP360 FAST V4 - verified current data, no unverified public snapshot.
- * This is deliberately limited to index.html. Other pages keep their existing behavior.
- */
+/* LP360 FAST V4.1 - progressive, fail-open home boot. 
+   Keep the public APIs of V4, but never hide navigable content awaiting Apps Script. */
 (function(){
   'use strict';
   var root=document.documentElement;
   var cfg=window.APP_CONFIG||{};
   var api=String(cfg.API_URL||cfg.EXEC_URL||'');
-  var key=String(cfg.CACHE_PREFIX||'')+'FAST_V4_VERIFIED:'+encodeURIComponent(api);
-  var modeKey=key+':legacyUntil';
-  var ready=new Set(), failed=false, complete=false, gateTimer;
-  var debug={mode:'loading',revision:'',notModified:false};
-  function dom(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  var key=String(cfg.CACHE_PREFIX||'')+'FAST_V41_HOME:'+encodeURIComponent(api);
+  var ready=new Set(), gateTimer, revealed=false, invalidated=false;
+  var parts=new Map(), debug={mode:'progressive',ready:[],released:false,errors:[]};
+  var GATE_MS=1000, REQUEST_MS=14000, LOCAL_MAX_MS=10*60*1000;
+
   function storageGet(k){try{return sessionStorage.getItem(k);}catch(_){return null;}}
   function storageSet(k,v){try{sessionStorage.setItem(k,v);}catch(_){}}
-  function invalidate(){try{sessionStorage.removeItem(key);}catch(_){}}
-  function validHome(h){return !!(h&&h.images&&h.about&&h.news&&h.boss);}
-  function validUi(u){return !!(u&&/^Template[1-9]$/.test(String(u.template))&&u.hero&&u.color&&Number.isInteger(Number(u.color.palette))&&Number(u.color.palette)>=1&&Number(u.color.palette)<=6);}
-  function cached(){try{var v=JSON.parse(storageGet(key)||'null');return v&&/^[a-f0-9]{64}$/.test(v.revision)&&validHome(v.home)&&validUi(v.ui)?v:null;}catch(_){return null;}}
-  function handleStatus(){
-    if(failed||complete)return;
-    if(ready.has('template')&&ready.has('palette')){
-      root.classList.remove('lp360-v4-ui-pending');
-    }
-    if(['template','palette','heroStyle','images','text','heroImage','logo'].every(x=>ready.has(x))){
-      complete=true;clearTimeout(gateTimer);
-      // Two frames: CSS, theme JS and text/image styles are committed before exposing them.
-      var finish=function(){root.classList.remove('lp360-v4-ui-pending','lp360-v4-top-pending');};
-      if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(finish));else setTimeout(finish,0);
-    }
+  function invalidate(){invalidated=true;parts.clear();try{sessionStorage.removeItem(key);}catch(_){}}
+  function note(message){debug.errors.push(String(message||'unknown error'));console.warn('LP360 FAST V4.1:',message);}
+  function reveal(reason){
+    if(revealed)return;
+    revealed=true;clearTimeout(gateTimer);
+    debug.released=true;debug.releaseReason=reason;
+    root.classList.remove('lp360-v4-ui-pending','lp360-v4-top-pending','lp360-ui-critical-booting');
+    // A late callback must never put the gates back.
   }
-  function mark(name){if(!failed){ready.add(name);handleStatus();}}
-  function fail(message){
-    if(complete||failed)return;
-    failed=true;clearTimeout(gateTimer);
-    debug.error=String(message||'โหลดข้อมูลล่าสุดไม่สำเร็จ');
-    dom(function(){
-      var status=document.getElementById('lp360V4Status'),retry=document.getElementById('lp360V4Retry');
-      if(status)status.textContent='ไม่สามารถยืนยันข้อมูลล่าสุดได้ กรุณาลองใหม่';
-      if(retry){retry.hidden=false;retry.addEventListener('click',function(){invalidate();location.reload();},{once:true});}
-    });
-    console.warn('LP360 FAST V4:',debug.error);
+  function mark(name){
+    ready.add(name);debug.ready=Array.from(ready);
+    if(['template','palette','heroStyle','images','text'].every(x=>ready.has(x)))reveal('critical-ready');
   }
+  function fail(message){note(message);reveal('degraded');}
   function getJson(mode,params,timeout){
     if(!api)return Promise.reject(Error('MAIN_EXEC_URL is empty'));
     var url=new URL(api);url.searchParams.set('mode',mode);
@@ -49,75 +34,69 @@
     var timer;
     return Promise.race([
       fetch(url.toString(),{method:'GET',credentials:'omit',cache:'no-store',signal:controller?controller.signal:undefined})
-       .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}),
-      new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error(mode+' timeout'));},timeout||20000);})
+        .then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}),
+      new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error(mode+' timeout'));},timeout||REQUEST_MS);})
     ]).finally(()=>clearTimeout(timer));
   }
-  function data(r){if(!r||r.success!==true||!r.data)throw Error('Invalid public data');return r.data;}
-  async function legacy(){
-    debug.mode='legacy-fresh';
-    var [home,ui]=await Promise.all([
-      getJson('homefast',{fresh:1,_ts:Date.now()},22000).then(data),
-      getJson('uicritical',{fresh:1,_ts:Date.now()},22000).then(data)
-    ]);
+  function unwrap(r){
+    if(!r||typeof r!=='object'||r.success===false)throw Error(r?.message||'Invalid public data');
+    return r.data&&typeof r.data==='object'?r.data:r;
+  }
+  function validHome(h){return !!(h&&typeof h==='object'&&h.images&&h.about);}
+  function readRecent(){
+    try{
+      var v=JSON.parse(storageGet(key)||'null');
+      return v&&Date.now()-v.at<=LOCAL_MAX_MS&&validHome(v.home)?v.home:null;
+    }catch(_){return null;}
+  }
+
+  // Normal homefast uses the existing server cache. Don't force heavy full-home spreadsheet
+  // scans or require a revision round-trip to show the website. Keep fresh header/UI separate.
+  var homePromise=getJson('homefast',{},REQUEST_MS).then(unwrap).then(h=>{
+    if(!validHome(h))throw Error('homefast response incomplete');
+    if(!invalidated)storageSet(key,JSON.stringify({at:Date.now(),home:h}));
+    return {success:true,data:h};
+  }).catch(err=>{
+    var h=readRecent();if(h){note('homefast fallback to recent public cache');return {success:true,data:h};}
+    throw err;
+  });
+
+  // Template, hero position and theme do not depend on the full home payload.
+  var uiPromise=getJson('uicritical',{fresh:1,_ts:Date.now()},REQUEST_MS).then(unwrap).then(ui=>{
     if(!ui.template&&ui.templateSetting)ui.template=ui.templateSetting.template;
     if(!ui.hero&&ui.heroContent)ui.hero=ui.heroContent;
-    if(!ui.color){ui.color=await getJson('templatecolorsetting',{template:ui.template,_ts:Date.now()},12000).then(data);}
-    if(!validHome(home)||!validUi(ui))throw Error('Legacy API incomplete');
-    return {home,ui};
+    if(!/^Template[1-9]$/.test(String(ui.template)))throw Error('Invalid template setting');
+    if(!ui.hero)ui.hero={configured:false,template:ui.template};
+    // Older deployments omit color; the template-color renderer can read it independently.
+    return {success:true,data:ui};
+  });
+
+  // Header/logo/menu and header/footer text read the small existing public modes directly.
+  // They aren't tied to the long-lived homefast cache. Missing/failed modes fall back to homefast.
+  function getPart(name){
+    if(name!=='images'&&name!=='about')return null;
+    if(parts.has(name))return parts.get(name);
+    var mode=name==='images'?'images':'aboutPages';
+    var p=getJson(mode,{_ts:Date.now()},REQUEST_MS).then(unwrap).then(value=>{
+      if(name==='images'){
+        if(!['brandIcon','siteTitle','heroImage','heroTitle1','settingMenus'].some(k=>Object.prototype.hasOwnProperty.call(value,k)))throw Error('images response incomplete');
+      } else if(!['hero','contact','footer','vision'].some(k=>Object.prototype.hasOwnProperty.call(value,k)))throw Error('aboutPages response incomplete');
+      return value;
+    }).catch(err=>{parts.delete(name);throw err;});
+    parts.set(name,p);return p;
   }
-  async function startup(){
-    // Never render a previously saved payload unless current backend revision confirms it.
-    var saved=cached();
-    if(Number(storageGet(modeKey)||0)>Date.now())return legacy();
-    try{
-      var p={_ts:Date.now()};
-      if(saved)p.revision=saved.revision;
-      var r=data(await getJson('homev4',p,21000));
-      if(!/^[a-f0-9]{64}$/.test(String(r.revision||'')))throw Error('FAST V4 endpoint unavailable');
-      if(r.notModified===true){
-        if(!saved||saved.revision!==r.revision){
-          r=data(await getJson('homev4',{_ts:Date.now()},21000));
-        }else{
-          debug.mode='verified-cache';debug.revision=r.revision;debug.notModified=true;
-          return saved;
-        }
-      }
-      if(!validHome(r.home)||!validUi(r.ui))throw Error('FAST V4 response incomplete');
-      var v={revision:r.revision,home:r.home,ui:r.ui};
-      // Public homepage only, already returned by homefast. Nothing is published to GitHub.
-      storageSet(key,JSON.stringify(v));
-      debug.mode='verified-live';debug.revision=v.revision;
-      return v;
-    }catch(err){
-      console.warn('FAST V4 combined API fallback:',err.message||err);
-      // Remember legacy deployment for this tab, but re-probe after 5 minutes.
-      storageSet(modeKey,String(Date.now()+300000));
-      return legacy();
-    }
-  }
-  function fastImage(value,width){
-    var url=String(value||'').trim();
-    var m=url.match(/lh3\.googleusercontent\.com\/d\/([-\w]{25,})/i);
-    if(!m&&/drive\.google\.com/i.test(url))m=url.match(/[-\w]{25,}/);
-    return m?'https://lh3.googleusercontent.com/d/'+m[1]+'=w'+width:url;
-  }
-  function checkLogo(home){
-    var url=fastImage(home.images.brandIcon,320);
-    if(!url){mark('logo');return;}
-    var img=new Image();
-    var done=function(){mark('logo');};
-    img.onload=done;img.onerror=done;img.decoding='async';img.src=url;
-  }
-  root.classList.add('lp360-v4-ui-pending','lp360-v4-top-pending');
-  window.LP360_PUBLIC_HOME=undefined; // V3 snapshot intentionally disabled.
-  var packet=startup();
-  // Both promises share the same request (legacy uses parallel reads).
-  var homePromise=packet.then(v=>{checkLogo(v.home);return {success:true,data:v.home};});
-  var uiPromise=packet.then(v=>({success:true,data:v.ui}));
+
+  // The main page is never hidden. A brief top-only neutral placeholder is optional;
+  // the watchdog releases it even when a CSS, image, API or editor callback fails.
+  root.classList.remove('lp360-v4-ui-pending');
+  root.classList.add('lp360-v4-top-pending');
+  gateTimer=setTimeout(()=>reveal('deadline'),GATE_MS);
+  // Safety if DOMContentLoaded/window load are delayed indefinitely by third-party assets.
+  document.addEventListener('DOMContentLoaded',()=>{if(revealed)root.classList.remove('lp360-v4-ui-pending','lp360-v4-top-pending');},{once:true});
+
+  window.LP360_PUBLIC_HOME=undefined;
+  window.LP360_V4={homePromise:homePromise,uiPromise:uiPromise,getPart:getPart,mark:mark,fail:fail,invalidate:invalidate,debug:debug};
+  window.__SITE_HOMEFAST_PREFETCH=homePromise;
   homePromise.catch(e=>fail(e.message));
   uiPromise.catch(e=>fail(e.message));
-  gateTimer=setTimeout(()=>fail('initial data timeout'),65000);
-  window.LP360_V4={homePromise:homePromise,uiPromise:uiPromise,mark:mark,fail:fail,invalidate:invalidate,debug:debug};
-  window.__SITE_HOMEFAST_PREFETCH=homePromise;
 })();

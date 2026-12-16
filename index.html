@@ -48,7 +48,7 @@
   #lp360V4Retry{display:block;margin:10px auto 0;padding:8px 18px;border:1px solid #cbd5e1;background:white;border-radius:8px;cursor:pointer}
   #lp360V4Retry[hidden]{display:none!important}
 </style>
-<script src="fast-v4.js?v=20261216-fast-v4"></script>
+<script src="fast-v4.js?v=20261217-fast-v41"></script>
 
   <script>
     // FAST V4: preload เฉพาะ Hero จากข้อมูลที่ตรวจสอบล่าสุดแล้ว
@@ -240,7 +240,9 @@
         var hero = optimizedImage(data.images && data.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
         if(hero) preloadImage(hero);
       }
-      if(window.LP360_V4)window.LP360_V4.homePromise.then(showHero).catch(function(){});
+      if(window.LP360_V4)window.LP360_V4.getPart('images')
+        .then(function(images){showHero({data:{images:images}});})
+        .catch(function(){window.LP360_V4.homePromise.then(showHero).catch(function(){});});
       // The live renderer is the sole writer of the header background in FAST V4.
     })();
   </script>
@@ -341,11 +343,11 @@
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
   <script>window.LP360_TEMPLATE_SITE="amphoe";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:DISTRICT:mysiteAdminToken";</script>
-  <script src="template-switcher.js?v=20261216-fast-v4"></script>
+  <script src="template-switcher.js?v=20261217-fast-v41"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
-  <script defer src="template-color.js?v=20261216-fast-v4"></script>
+  <script defer src="template-color.js?v=20261217-fast-v41"></script>
   <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
-  <script defer src="hero-content-editor.js?v=20261216-fast-v4"></script>
+  <script defer src="hero-content-editor.js?v=20261217-fast-v41"></script>
   <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
   <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
@@ -993,7 +995,7 @@
   </footer>
 
 <script defer src="button-section.js?v=20261214-fast-v2"></script>
-<script defer src="index-fast.js?v=20261216-fast-v4"></script>
+<script defer src="index-fast.js?v=20261217-fast-v41"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
 
 <!-- Student Modal -->

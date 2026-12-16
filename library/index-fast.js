@@ -246,11 +246,24 @@
   function getHomeFast() {
     if (homeFastPromise) return homeFastPromise;
     if (window.LP360_V4) {
+      // Network refresh begins in the head. Use an existing public cache only if it is slow/fails.
       const live = window.__SITE_HOMEFAST_PREFETCH || networkJson(API_URL + '?mode=homefast&fresh=1&_ts='+Date.now(), {forever:false});
-      homeFastPromise = Promise.resolve(live).then(result=>{
-        if (!result || result.success === false) throw new Error('โหลดข้อมูลล่าสุดไม่สำเร็จ');
-        return optimizeHomeFastPayload(result);
-      }).catch(error=>{ homeFastPromise=null; throw error; });
+      const cached = readCache(HOMEFAST_CACHE_KEY, 2*60*1000);
+      const staleOnError = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
+      const request = Promise.resolve(live).then(result=>{
+        if (!result || result.success === false) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+        const optimized=optimizeHomeFastPayload(result);
+        writeCache(HOMEFAST_CACHE_KEY,optimized);
+        return optimized;
+      });
+      const display = cached
+        ? Promise.race([request,sleep(1200).then(()=>optimizeHomeFastPayload(cached.data))])
+          .catch(()=>optimizeHomeFastPayload(cached.data))
+        : request.catch(error=>{if(staleOnError)return optimizeHomeFastPayload(staleOnError.data);throw error;});
+      homeFastPromise=display.catch(error=>{homeFastPromise=null;throw error;});
+      // Subsequent section reads can see the network's newer value once it arrives.
+      const initialPromise=homeFastPromise;
+      request.then(value=>{if(homeFastPromise===initialPromise)homeFastPromise=Promise.resolve(value);}).catch(()=>{});
       return homeFastPromise;
     }
 
@@ -295,13 +308,20 @@
   }
 
   async function homePart(name) {
+    // Fresh header/logo/menu and text are independent from the cached full homepage.
+    if(window.LP360_V4?.getPart && (name==='images'||name==='about')){
+      try {
+        const part=await window.LP360_V4.getPart(name);
+        if(part)return part;
+      } catch(error){ console.warn('header part fallback:',name,error); }
+    }
     try {
       const result = await getHomeFast();
       const data = result?.data || result || {};
       if (Object.prototype.hasOwnProperty.call(data, name)) return data[name];
     } catch (error) {
       console.warn('homefast fallback:', error);
-      if (window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw error;
+      // All modes retain their independent public endpoint fallback.
     }
 
     const fallbackModes = {
@@ -312,7 +332,7 @@
       boss: 'boss',
       setting: 'setting'
     };
-    if(window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw new Error('ข้อมูลล่าสุดไม่ครบ: '+name);
+
     const mode = fallbackModes[name];
     if (!mode) return undefined;
 

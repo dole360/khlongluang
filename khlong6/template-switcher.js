@@ -280,7 +280,7 @@
     });
   }
   async function fetchCriticalUi(){
-    var fallbackTemplate=committed;
+    var fallbackTemplate=window.LP360_V4?readCache():committed;
     var fallbackHero=window.LP360_PUBLIC_HOME?.ui?.hero || readHeroCache(fallbackTemplate);
     if(!api){
       await lastCssReady; await applyCriticalHero(fallbackHero,fallbackTemplate); revealCriticalBoot();
@@ -323,11 +323,17 @@
       if(window.LP360_V4&&(cssReady===false||themeReady===false))throw new Error('โหลด Template ไม่สำเร็จ');
       await applyCriticalHero(window.LP360_UI_CRITICAL_DATA.hero,n);
       window.LP360_V4?.mark('template');
+      window.LP360_V4?.mark('heroStyle');
       revealCriticalBoot();
       return window.LP360_UI_CRITICAL_DATA;
     }catch(err){
       console.warn('critical ui setting:',err);
-      if(window.LP360_V4){window.LP360_V4.fail(err.message);return {source:'error',error:String(err.message||err)};}
+      if(window.LP360_V4){
+        window.LP360_V4.fail(err.message);
+        applyTemplate(fallbackTemplate,{cache:false,source:'critical'});
+        committed=fallbackTemplate;pending=fallbackTemplate;
+        await lastCssReady;await lastThemeJsReady;
+      }
       await lastCssReady;
       await applyCriticalHero(fallbackHero,fallbackTemplate);
       window.LP360_UI_CRITICAL_DATA={template:'Template'+fallbackTemplate,hero:fallbackHero||{configured:false,template:'Template'+fallbackTemplate},source:'cache',error:String(err&&err.message||err)};
