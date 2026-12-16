@@ -31,11 +31,12 @@
     var sequence=++request;
     var colorStyle=document.getElementById('templateColorStyle');if(colorStyle)document.head.appendChild(colorStyle);
     var staticUi=window.LP360_PUBLIC_HOME?.ui;
-    apply(staticUi?.template===t && staticUi.color?.palette ? staticUi.color.palette : remembered(t));
+    if(!window.LP360_V4 || !useCritical) apply(staticUi?.template===t && staticUi.color?.palette ? staticUi.color.palette : remembered(t));
     if(!api)return;
     try{
       var critical=useCritical && window.LP360_UI_CRITICAL_PROMISE ? await window.LP360_UI_CRITICAL_PROMISE : null;
       if(sequence!==request||template()!==t)return;
+      if(window.LP360_V4&&useCritical&&(!critical||critical.source!=='server'))throw new Error('ธีมสีล่าสุดยังไม่พร้อม');
       var result;
       if(critical && critical.template===t && critical.color){
         result={success:true,data:critical.color};
@@ -49,8 +50,8 @@
       if(sequence!==request||template()!==t)return;
       var value=Number(result.data?.palette)||1;saved[t]=value;
       try{localStorage.setItem(cacheKey(t),String(value));}catch(_){}
-      if(modal.hidden)apply(value);
-    }catch(error){console.warn('theme color:',error);}
+      if(modal.hidden){apply(value);window.LP360_V4?.mark('palette');}
+    }catch(error){console.warn('theme color:',error);if(window.LP360_V4&&useCritical)window.LP360_V4.fail(error.message);}
   }
   function close(discard){if(loading)return;if(discard)apply(saved[active]||remembered(active));modal.hidden=true;button.hidden=false;}
   function init(){

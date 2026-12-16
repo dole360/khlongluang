@@ -234,14 +234,15 @@
       committed=clone(cfg);
       if(cfg.configured) writeCache(t,cfg); else clearCache(t);
       applyConfig(cfg);
+      if(data.source==='server')window.LP360_V4?.mark('heroStyle');
       return true;
     }
     if(adoptCritical(window.LP360_UI_CRITICAL_DATA)) return;
-    var bootCached=readCache(activeTemplate);
+    var bootCached=window.LP360_V4?null:readCache(activeTemplate);
     if(bootCached){committed=normalizeConfig(bootCached);applyConfig(committed);}
     if(window.LP360_UI_CRITICAL_PROMISE && typeof window.LP360_UI_CRITICAL_PROMISE.then==='function'){
       window.LP360_UI_CRITICAL_PROMISE.then(function(data){
-        if(panelOpen || savingHero || !data || data.source==='preview') return;
+        if(panelOpen || savingHero || !data || data.source==='preview' || data.source==='error') return;
         activeTemplate=templateName();
         adoptCritical(data);
       }).catch(function(e){console.warn('hero critical setting:',e);});
@@ -343,6 +344,7 @@
     var next=templateName(e&&e.detail&&e.detail.template); activeTemplate=next;
     if(panelOpen && (savingHero || unsavedHero)) return;
     if(panelOpen){ var p=document.getElementById('heroContentEditorPanel'); if(p)p.hidden=true; panelOpen=false; document.body.classList.remove('hero-content-editing'); pending=null; }
+    if(window.LP360_V4&&e.detail&&e.detail.source==='critical') return;
     var cached=readCache(next); committed=cached?normalizeConfig(cached):{configured:false,template:next}; applyConfig(committed);
     if(e.detail && e.detail.source==='critical') return; // initial promise already carries hero settings
     setTimeout(function(){fetchSetting(next).catch(function(err){console.warn('hero content setting:',err);});},40);

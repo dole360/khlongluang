@@ -66,7 +66,9 @@
       setOptionalText('footerOrganization', footer.organization);
       setOptionalText('footerAddress', footer.address);
       setOptionalText('footerPhone', footer.phone, 'โทร. ');
+    window.LP360_V4?.mark('text');
     } catch (error) {
+      window.LP360_V4?.fail('โหลดข้อความล่าสุดไม่สำเร็จ');
       console.error('loadSiteContent error:', error);
     }
   }

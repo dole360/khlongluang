@@ -26,25 +26,32 @@
   <link rel="apple-touch-icon" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <link rel="apple-touch-icon-precomposed" href="https://static.wixstatic.com/media/a503e5_1aacbd8c1ba44282881d933b21b33590~mv2.png" data-lp360-static-icon="1">
   <title data-lp360-config-seo="title">ศูนย์การเรียนรู้ระดับตำบลคลองเจ็ด</title>
-  <script type="application/json" id="lp360-public-home">null</script>
+  <style id="lp360-fast-v4-gate-style">
+  #lp360V4Skeleton{display:none}
+  html.lp360-v4-ui-pending body>.announcement,
+  html.lp360-v4-ui-pending body>.site-header,
+  html.lp360-v4-ui-pending body>main,
+  html.lp360-v4-ui-pending body>footer,
+  html.lp360-v4-top-pending .announcement,
+  html.lp360-v4-top-pending .site-header,
+  html.lp360-v4-top-pending #home {
+    opacity:0!important; visibility:hidden!important; pointer-events:none!important;
+  }
+  html.lp360-v4-top-pending #lp360V4Skeleton{
+    display:block!important;position:absolute;top:0;left:0;right:0;z-index:999;
+    background:#f7f8fa;color:#334155;box-sizing:border-box;padding:20px 5% 24px;
+    font:15px system-ui,sans-serif;min-height:300px;
+  }
+  #lp360V4Skeleton .lp360-v4-shell-nav{height:35px;max-width:65%;border-radius:9px;background:#dce1e7;margin:4px 0 18px}
+  #lp360V4Skeleton .lp360-v4-shell-hero{height:clamp(180px,26vw,380px);background:#e4e8ed;border-radius:16px}
+  #lp360V4Status{margin:12px 0 0;text-align:center}
+  #lp360V4Retry{display:block;margin:10px auto 0;padding:8px 18px;border:1px solid #cbd5e1;background:white;border-radius:8px;cursor:pointer}
+  #lp360V4Retry[hidden]{display:none!important}
+</style>
+<script src="fast-v4.js?v=20261216-fast-v4"></script>
+
   <script>
-    // FAST V3 public snapshot: never write it to storage or feed it to homefast.
-    (function(){
-      try {
-        var c=window.APP_CONFIG, s=JSON.parse(document.getElementById('lp360-public-home').textContent);
-        if (!c||!s||s.version!==3||s.api!==c.API_URL||s.siteKey!==c.SITE_KEY||!s.data) return;
-        var age=Date.now()-s.generatedAt;
-        if (!Number.isFinite(age)||age < -300000||age > 6*60*60*1000) return;
-        if(sessionStorage.getItem(c.CACHE_PREFIX+'mysiteAdminToken'))return;
-        window.LP360_PUBLIC_HOME=s.data;
-      }catch(_){}
-    })();
-  </script>
-  <script>
-    // FIRST-LOAD FAST 2026-12-14
-    // 1) homefast เริ่มพร้อม <head> และใช้คำขอเดียวสำหรับ Hero
-    // 2) preload Hero ล่าสุดจาก cache ทันทีในครั้งถัดไป
-    // 3) homefast เดิมยังทำงานต่อครบทุก section
+    // FAST V4: preload เฉพาะ Hero จากข้อมูลที่ตรวจสอบล่าสุดแล้ว
     (function () {
       var NS = window.APP_CONFIG.CACHE_PREFIX;
       var API = window.APP_CONFIG.API_URL;
@@ -234,79 +241,14 @@
         if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady(url);
       }
 
-      function startHero(url) {
-        if (!url) {
-          if (window.LP360HeroProgress) window.LP360HeroProgress.imageReady('');
-          return;
-        }
-        window.__SITE_HERO_FAST_URL = url;
-        showHeroProgress(url);
-        var img = new Image();
-        try { img.fetchPriority = 'high'; img.decoding = 'async'; } catch (_) {}
-        img.onload = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            if (window.__SITE_HERO_FAST_URL !== url) return;
-            overlay.style.backgroundImage = 'linear-gradient(90deg,rgba(5,28,44,.96) 0%,rgba(5,28,44,.79) 40%,rgba(5,28,44,.1) 78%),url("' + url.replace(/"/g, '%22') + '")';
-            overlay.style.backgroundSize = 'cover';
-            overlay.style.backgroundPosition = 'center';
-            overlay.style.backgroundRepeat = 'no-repeat';
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.onerror = function () {
-          var apply = function () {
-            var overlay = document.getElementById('websiteHeroOverlay');
-            if (!overlay) return;
-            overlay.classList.add('website-hero-ready');
-            finishHeroProgress(url);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, { once: true });
-          else apply();
-        };
-        img.src = url;
-      }
-
       function showHero(payload) {
         if (!payload || payload.success === false) return;
         var data = payload.data || payload;
         var hero = optimizedImage(data.images && data.images.heroImage, window.innerWidth<=768 ? 960 : 1800);
-        if (hero) {
-          preloadImage(hero);
-          startHero(hero);
-        }
+        if(hero) preloadImage(hero);
       }
-
-      function readUsable(storage) {
-        if (!storage) return null;
-        try {
-          var saved = JSON.parse(storage.getItem(cacheKey) || 'null');
-          return saved && saved.savedAt && Date.now() - saved.savedAt <= maxAge
-            ? saved.data : null;
-        } catch (_) { return null; }
-      }
-
-      var cached = !admin && (readUsable(window.sessionStorage) || readUsable(window.localStorage));
-      if (window.LP360_PUBLIC_HOME) { showHero(window.LP360_PUBLIC_HOME); } else if(cached){showHero(cached);return;}
-
-      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
-      window.__SITE_HOMEFAST_PREFETCH = fetch(API + '?mode=homefast',
-        { method: 'GET', cache: 'default', credentials: 'omit', signal: controller ? controller.signal : undefined }
-      ).then(function (response) {
-        return response.ok ? response.json() : null;
-      }).then(function (result) {
-        showHero(result);
-        return result;
-      }).catch(function () {
-        return null;
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-      });
+      if(window.LP360_V4)window.LP360_V4.homePromise.then(showHero).catch(function(){});
+      // The live renderer is the sole writer of the header background in FAST V4.
     })();
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -406,11 +348,11 @@
 
   <link rel="stylesheet" href="template-switcher.css?v=20260924-ui-3">
   <script>window.LP360_TEMPLATE_SITE="tambon";window.LP360_TEMPLATE_ADMIN_TOKEN_KEY="LP360:TAMBOL:BANG_RAK:mysiteAdminToken";</script>
-  <script src="template-switcher.js?v=20261214-fast-v3"></script>
+  <script src="template-switcher.js?v=20261216-fast-v4"></script>
   <link id="templateColorStyle" rel="stylesheet" href="template-color.css?v=20260924-three-areas-2">
-  <script defer src="template-color.js?v=20261214-fast-v3"></script>
+  <script defer src="template-color.js?v=20261216-fast-v4"></script>
   <link rel="stylesheet" href="hero-content-editor.css?v=20260924-tight-autosize-1">
-  <script defer src="hero-content-editor.js?v=20261214-fast-v2"></script>
+  <script defer src="hero-content-editor.js?v=20261216-fast-v4"></script>
   <link id="lpSweetAlertTemplate1Css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="responsive-nav-services.css?v=20261003-navhero-1">
   <link rel="stylesheet" href="site-header-responsive-overflow.css?v=20261003-section-sync-2">
@@ -418,6 +360,13 @@
   <link rel="stylesheet" href="popup-user.css?v=20261004-popup-user-1">
 </head>
 <body class="website-data-loading theme-v2">
+<div id="lp360V4Skeleton" role="status" aria-live="polite">
+  <div class="lp360-v4-shell-nav" aria-hidden="true"></div>
+  <div class="lp360-v4-shell-hero" aria-hidden="true"></div>
+  <p id="lp360V4Status">กำลังโหลดข้อมูลล่าสุด...</p>
+  <button id="lp360V4Retry" type="button" hidden>ลองใหม่</button>
+</div>
+
   <div id="adminLoginModal" class="admin-login-modal" hidden>
     <form id="adminLoginForm" class="admin-login-card" autocomplete="on">
       <button id="adminLoginClose" class="admin-login-close" type="button" aria-label="ปิด">&times;</button>
@@ -1372,7 +1321,7 @@
   </div>
 
   <script defer src="button-section.js?v=20261214-fast-v2"></script>
-  <script defer src="index-fast.js?v=20261214-fast-v3"></script>
+  <script defer src="index-fast.js?v=20261216-fast-v4"></script>
   <script defer src="readbook-box.js?v=20260919-readbook-1"></script>
   <button id="templateSwitcherButton" class="admin-only template-switcher-fixed-button" type="button" aria-haspopup="dialog" aria-controls="templateSwitcherModal"><i class="fa-solid fa-palette" aria-hidden="true"></i>เปลี่ยน Template</button>
 

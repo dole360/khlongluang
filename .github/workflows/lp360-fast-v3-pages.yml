@@ -1,10 +1,8 @@
-name: LP360 FAST V3 - Publish Pages
+name: LP360 FAST V4 - Publish Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17,47 * * * *'
 permissions:
   contents: read
   pages: write
@@ -22,10 +20,9 @@ jobs:
         with:
           node-version: '22'
       - uses: actions/configure-pages@v5
-      - name: Build static public home and metadata
+      - name: Build static website and metadata
         run: |
           node tools/update-seo.mjs
-          node tools/build-public-home.mjs
           mkdir -p "$RUNNER_TEMP/lp360-pages"
           rsync -a --exclude='.git/' --exclude='.github/' --exclude='tools/' . "$RUNNER_TEMP/lp360-pages/"
           touch "$RUNNER_TEMP/lp360-pages/.nojekyll"

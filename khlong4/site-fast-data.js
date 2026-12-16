@@ -243,6 +243,14 @@
 
   function getHomeFast() {
     if (homeFastPromise) return homeFastPromise;
+    if (window.LP360_V4) {
+      const live = window.__SITE_HOMEFAST_PREFETCH || networkJson(API_URL + '?mode=homefast&fresh=1&_ts='+Date.now(), {forever:false});
+      homeFastPromise = Promise.resolve(live).then(result=>{
+        if (!result || result.success === false) throw new Error('โหลดข้อมูลล่าสุดไม่สำเร็จ');
+        return optimizeHomeFastPayload(result);
+      }).catch(error=>{ homeFastPromise=null; throw error; });
+      return homeFastPromise;
+    }
 
     const fresh = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_TTL);
     if (fresh && !window.LP360_PUBLIC_HOME) {
@@ -291,6 +299,7 @@
       if (Object.prototype.hasOwnProperty.call(data, name)) return data[name];
     } catch (error) {
       console.warn('homefast fallback:', error);
+      if (window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw error;
     }
 
     const fallbackModes = {
@@ -301,6 +310,7 @@
       boss: 'boss',
       setting: 'setting'
     };
+    if(window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw new Error('ข้อมูลล่าสุดไม่ครบ: '+name);
     const mode = fallbackModes[name];
     if (!mode) return undefined;
 
@@ -377,7 +387,7 @@
       } catch (_) {}
     });
     homeFastPromise = null;
-    if(!prefix || prefix.includes('homefast')) window.__SITE_HOMEFAST_PREFETCH = null;
+    if(!prefix || prefix.includes('homefast')) { window.__SITE_HOMEFAST_PREFETCH = null; window.LP360_V4?.invalidate(); }
   }
 
   window.SiteFast = {

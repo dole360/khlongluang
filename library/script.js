@@ -179,7 +179,7 @@ async function loadWebsiteImages(snapshot = null) {
     const heroTitleLine2 =
       String(images.heroTitle2 || '').trim();
 
-    if (!snapshot && window.LP360_PUBLIC_HOME) {
+    if (!snapshot && (window.LP360_PUBLIC_HOME || window.LP360_V4)) {
       if (!brandIconUrl) document.querySelectorAll('[data-website-brand-icon]').forEach(el=>{el.style.removeProperty('background-image');});
       if (!brandName) document.querySelectorAll('[data-website-brand-name]').forEach(el=>{el.textContent=window.APP_CONFIG.SEO_TITLE||'';});
       if (!heroOverlayUrl) {
@@ -243,11 +243,13 @@ if (heroOverlayUrl && !snapshot) {
 
       overlay.classList.add('website-hero-ready');
       finishHeroOverlayProgress(overlay);
+      window.LP360_V4?.mark('heroImage');
     };
 
     heroImage.onerror = () => {
       overlay.classList.add('website-hero-ready');
       finishHeroOverlayProgress(overlay);
+      if (window.__SITE_HERO_FAST_URL === heroFastUrl) window.LP360_V4?.mark('heroImage');
     };
 
     window.__SITE_HERO_FAST_URL = heroFastUrl;
@@ -389,7 +391,12 @@ function renderSettingMenus(items) {
       }
     }
 
+  if (!snapshot && window.LP360_V4) {
+      window.LP360_V4.mark('images');
+      if (!heroOverlayUrl || !document.getElementById('websiteHeroOverlay')) window.LP360_V4.mark('heroImage');
+    }
   } catch (error) {
+    if(!snapshot) window.LP360_V4?.fail('โหลดภาพและเมนูไม่สำเร็จ');
     console.error(
       'โหลด URL รูปภาพเว็บไซต์ไม่สำเร็จ:',
       error
