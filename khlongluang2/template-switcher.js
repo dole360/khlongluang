@@ -130,19 +130,24 @@
   ensurePopupTemplate1Style();
 
   function loadCss(n){
-    if(n===1){ ensureUnifiedAdminStyle(); ensureStickyHeaderStyle(); ensurePopupTemplate1Style(); lastCssReady=Promise.resolve(true); return; }
-    var link=document.createElement('link');
+    var bootLink=document.getElementById('lp360V5TemplateBoot');
+    if(n===1){ if(bootLink)bootLink.remove();ensureUnifiedAdminStyle(); ensureStickyHeaderStyle(); ensurePopupTemplate1Style(); lastCssReady=Promise.resolve(true); return; }
+    var expected='template'+n+'.css?v=20260925-template5-remove-learning-v1';
+    var reuse=bootLink&&bootLink.getAttribute('href')===expected;
+    if(bootLink&&!reuse)bootLink.remove();
+    var link=reuse?bootLink:document.createElement('link');
     link.id='lpDynamicTemplateCss';
     link.rel='stylesheet';
     link.href='template'+n+'.css?v=20260925-template5-remove-learning-v1';
     lastCssReady=new Promise(function(resolve){
       var done=false;
       function finish(ok){ if(done)return; done=true; resolve(ok); }
+      if(reuse&&link.sheet){finish(true);return;}
       link.addEventListener('load',function(){finish(true);},{once:true});
       link.addEventListener('error',function(){finish(false);},{once:true});
       setTimeout(function(){finish(false);},window.LP360_V4?6000:2500);
     });
-    document.head.appendChild(link);
+    if(!reuse)document.head.appendChild(link);
     ensureUnifiedAdminStyle();
     ensureStickyHeaderStyle();
     ensurePopupTemplate1Style();
@@ -376,7 +381,7 @@
     return normalize((result.data && result.data.template) || 'Template'+n);
   }
 
-  committed=window.LP360_V4 ? 1 : (window.LP360_PUBLIC_HOME?.ui?.template ? normalize(window.LP360_PUBLIC_HOME.ui.template) : readCache());
+  committed=window.LP360_V4 ? (window.LP360_V4.published?.()?.ui?.template ? normalize(window.LP360_V4.published().ui.template) : 1) : (window.LP360_PUBLIC_HOME?.ui?.template ? normalize(window.LP360_PUBLIC_HOME.ui.template) : readCache());
   pending=committed;
   current=committed;
   if(!window.LP360_V4) applyTemplate(committed,{cache:false});

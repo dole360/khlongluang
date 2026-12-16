@@ -310,7 +310,7 @@
 
   async function homePart(name) {
     // Fresh header/logo/menu and text are independent from the cached full homepage.
-    if(window.LP360_V4?.getPart && (name==='images'||name==='about')){
+    if(window.LP360_V4?.getPart && (name==='images'||name==='about'||(window.LP360_V4.published?.()&&(name==='news'||name==='boss')))){
       try {
         const part=await window.LP360_V4.getPart(name);
         if(part)return part;
