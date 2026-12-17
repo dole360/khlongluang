@@ -284,7 +284,7 @@
       if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run,{once:true}); else run();
     });
   }
-  async function fetchCriticalUi(){
+  async function fetchCriticalUi(background){
     var fallbackTemplate=window.LP360_V4?readCache():committed;
     var fallbackHero=window.LP360_PUBLIC_HOME?.ui?.hero || readHeroCache(fallbackTemplate);
     if(!api){
@@ -322,7 +322,8 @@
       committed=n; pending=n; writeCache(n); markChecked();
       writeHeroCache(n,hero);
       window.LP360_UI_CRITICAL_DATA={template:'Template'+n,hero:hero||{configured:false,template:'Template'+n},color:data.color,source:'server'};
-      if(current!==n || window.LP360_V4) applyTemplate(n,{cache:false,source:'critical'});
+      if(current!==n || (window.LP360_V4 && !background)) applyTemplate(n,{cache:false,source:'critical'});
+      else if(background)window.dispatchEvent(new CustomEvent('lp360:templatechange',{detail:{template:'Template'+n,number:n,source:'critical'}}));
       var cssReady=await lastCssReady;
       var themeReady=await lastThemeJsReady;
       if(window.LP360_V4&&(cssReady===false||themeReady===false))throw new Error('โหลด Template ไม่สำเร็จ');
@@ -387,6 +388,14 @@
   if(!window.LP360_V4) applyTemplate(committed,{cache:false});
   if(window.LP360_PUBLIC_HOME?.ui?.hero) applyCriticalHero(window.LP360_PUBLIC_HOME.ui.hero,committed);
   window.LP360_UI_CRITICAL_PROMISE=fetchCriticalUi();
+  window.LP360_V4?.subscribe?.('ui',async function(data){
+    await window.LP360_UI_CRITICAL_PROMISE.catch(function(){});
+    if(isSwitcherOpen()||savingTemplate||!window.LP360_V4.published?.())return;
+    window.LP360_V4.uiPromise=Promise.resolve({success:true,data:data});
+    window.LP360_UI_CRITICAL_PROMISE=fetchCriticalUi(true);
+    var applied=await window.LP360_UI_CRITICAL_PROMISE;
+    if(applied?.source==='server')window.dispatchEvent(new CustomEvent('lp360:hybrid-ui-applied',{detail:applied}));
+  });
 
   function setupAdminUi(){
     var modal=document.getElementById('templateSwitcherModal');

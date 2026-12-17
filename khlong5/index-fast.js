@@ -545,7 +545,7 @@ function finishHeroOverlayProgress(overlay, imageUrl) {
   setTimeout(() => { state.wrap.hidden = true; }, 420);
 }
 
-async function loadWebsiteImages(snapshot = null) {
+async function loadWebsiteImages(snapshot = null, background = false) {
   if (!snapshot && window.LP360_PUBLIC_HOME?.images) {
     const publicImages = window.LP360_PUBLIC_HOME.images;
     await loadWebsiteImages(publicImages);
@@ -642,7 +642,8 @@ if (heroOverlayUrl && !snapshot) {
     heroImage.fetchPriority = 'high';
     heroImage.decoding = 'async';
 
-    showHeroOverlayProgress(overlay, heroFastUrl);
+    const trackProgress = !background || !window.LP360HeroProgress?.getState?.()?.imageReady;
+    if (trackProgress) showHeroOverlayProgress(overlay, heroFastUrl);
 
     heroImage.onload = () => {
       if (window.__SITE_HERO_FAST_URL !== heroFastUrl) return;
@@ -660,13 +661,14 @@ if (heroOverlayUrl && !snapshot) {
       overlay.style.backgroundRepeat = 'no-repeat';
 
       overlay.classList.add('website-hero-ready');
-      finishHeroOverlayProgress(overlay, heroFastUrl);
+      if (trackProgress) finishHeroOverlayProgress(overlay, heroFastUrl);
       window.LP360_V4?.mark('heroImage');
     };
 
     heroImage.onerror = () => {
+      if (window.__SITE_HERO_FAST_URL !== heroFastUrl) return;
       overlay.classList.add('website-hero-ready');
-      finishHeroOverlayProgress(overlay, heroFastUrl);
+      if (trackProgress) finishHeroOverlayProgress(overlay, heroFastUrl);
       if (window.__SITE_HERO_FAST_URL === heroFastUrl) window.LP360_V4?.mark('heroImage');
     };
 
@@ -1164,6 +1166,8 @@ async function openNewsPopup(item) {
     loadNews();
 
   });
+  window.LP360_V4?.subscribe?.('images', () => loadWebsiteImages(null, true));
+  window.LP360_V4?.subscribe?.('news', () => loadNews());
   document.addEventListener('news-admin-updated', () => {
     window.SiteFast?.clear('homefast');
     // รีเฟรชข่าวสดทันทีหลังสลับ user/admin โดยข้าม homefast prefetch เดิม
@@ -1314,6 +1318,7 @@ async function openNewsPopup(item) {
   }
 
   document.addEventListener('DOMContentLoaded', loadAnnouncement);
+  window.LP360_V4?.subscribe?.('about', loadAnnouncement);
 })();
 
 ;
@@ -1346,6 +1351,7 @@ async function openNewsPopup(item) {
     element.hidden = !content;
   }
 
+  window.LP360_V4?.subscribe?.('about', loadSiteContent);
   async function loadSiteContent() {
     const publicHero=window.LP360_PUBLIC_HOME?.about?.hero;
     if(publicHero){
@@ -3528,6 +3534,7 @@ window.STUDENT_PROFILE_WEB_APP_URL =
     });
   }
 
+  window.LP360_V4?.subscribe?.('boss', loadBossPopup);
   async function loadBossPopup() {
     if (window.LP360_PUBLIC_HOME?.boss && !document.getElementById('bossTrack')) renderLegacyBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {

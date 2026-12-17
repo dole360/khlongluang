@@ -1,4 +1,4 @@
-name: LP360 FAST V5 - Publish Pages
+name: LP360 FAST V5.1 - Publish Pages
 on:
   push:
     branches: [main]

@@ -351,5 +351,15 @@
     setTimeout(function(){fetchSetting(next).catch(function(err){console.warn('hero content setting:',err);});},40);
   });
 
+  window.addEventListener('lp360:hybrid-ui-applied',function(e){
+    if(panelOpen||savingHero||!e.detail||e.detail.source!=='server')return;
+    var t=templateName(e.detail.template);
+    if(t!==templateName())return;
+    activeTemplate=t;
+    var cfg=normalizeConfig(e.detail.hero||{configured:false,template:t});
+    committed=clone(cfg);
+    if(cfg.configured)writeCache(t,cfg);else clearCache(t);
+    applyConfig(cfg);
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){applyInitial();setupUi();},{once:true}); else {applyInitial();setupUi();}
 })();
